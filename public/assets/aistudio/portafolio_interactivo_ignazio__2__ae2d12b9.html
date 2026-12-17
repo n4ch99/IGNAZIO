@@ -1,0 +1,3245 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGNAZIO® — Estudio Digital & Branding</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Graduate&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgBase: '#111113',
+            surface: '#18181B',
+            surfaceHover: '#222226',
+            borderHairline: '#27272A',
+            textPrimary: '#F4F4F5',
+            textSecondary: '#A1A1AA',
+            textMuted: '#71717A',
+            sage: '#4ADE80',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            poppins: ['"Poppins"', 'sans-serif'],
+          },
+          letterSpacing: {
+            tightest: '-0.045em',
+            tighter: '-0.03em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base & Scrollbar */
+    body {
+      background-color: #111113;
+      color: #F4F4F5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111113;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3F3F46;
+    }
+
+    /* Architectural Hairline Grid Overlay */
+    .bg-arch-grid {
+      background-size: 64px 64px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Interactive Hero Grid Canvas */
+    #heroGridCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Flowing Silk/Wave Ambient Animation */
+    @keyframes silkFloat {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(-2%, 2%, 0) scale(1.04) rotate(1.5deg);
+      }
+    }
+    .animate-silk {
+      animation: silkFloat 16s ease-in-out infinite;
+    }
+
+    /* Infinite Dual Ticker Animations */
+    @keyframes marqueeLeft {
+      0% { transform: translate3d(0%, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0%, 0, 0); }
+    }
+    .ticker-track-left {
+      display: flex;
+      width: max-content;
+      animation: marqueeLeft 42s linear infinite;
+    }
+    .ticker-track-right {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 46s linear infinite;
+    }
+    .ticker-wrapper:hover .ticker-track-left,
+    .ticker-wrapper:hover .ticker-track-right {
+      animation-play-state: paused;
+    }
+
+    /* Kinetic Marquee Ribbon (Left to Right + Rotating Symbols) */
+    @keyframes spinSymbol {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .marquee-ribbon-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 58s linear infinite;
+    }
+    .marquee-ribbon:hover .marquee-ribbon-track {
+      animation-play-state: paused;
+    }
+    .marquee-symbol-spin {
+      animation: spinSymbol 7s linear infinite;
+    }
+
+    /* Crossed Diagonal Hero-to-Services Ribbon (Right to Left) */
+    .crossed-ribbon-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeLeft 26s linear infinite;
+    }
+    .crossed-ribbon-wrapper:hover .crossed-ribbon-track {
+      animation-play-state: paused;
+    }
+
+    /* Edge Fade Masks for Tickers */
+    .mask-edges {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+
+    /* Sticky Stacking Card Smooth Transition */
+    .stack-card,
+    .service-stack-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+      transform-origin: top center;
+      will-change: transform;
+    }
+
+    /* Accordion Smooth Expand */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item.open .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-icon {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Massive Fluid Typography */
+    /* Moderneo Glass Button (Layered Glass, Orbiting Specular Rim & Interactive Light Shift) */
+    @property --glint-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes moderneoOrbit {
+      0% {
+        --glint-angle: 0deg;
+      }
+      100% {
+        --glint-angle: 360deg;
+      }
+    }
+
+    .moderneo-btn {
+      --glass-intensity: 0.96;
+      --glass-angle: 135deg;
+      --glass-glow: 18px;
+      --glass-opacity: 0.78;
+      --glint-angle: 0deg;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(
+        var(--glass-angle),
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.06) 45%,
+        rgba(255, 255, 255, 0.14) 100%
+      );
+      box-shadow:
+        0 10px 26px -6px rgba(0, 0, 0, 0.75),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    /* Orbiting Perimeter Specular Glint */
+    .moderneo-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      padding: 2px;
+      background: conic-gradient(
+        from var(--glint-angle),
+        transparent 0deg,
+        transparent 285deg,
+        rgba(255, 255, 255, 0.22) 318deg,
+        rgba(255, 255, 255, var(--glass-intensity)) 344deg,
+        rgba(255, 255, 255, 0.28) 356deg,
+        transparent 360deg
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: moderneoOrbit 4.2s linear infinite;
+      pointer-events: none;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55));
+      transition: filter 0.3s ease;
+    }
+
+    .moderneo-btn-inner {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 9999px;
+      background:
+        radial-gradient(120% 140% at 50% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(0, 0, 0, 0.42) 100%),
+        rgba(24, 24, 27, var(--glass-opacity));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.22),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.65);
+      color: #F4F4F5;
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .moderneo-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 14px 32px -6px rgba(0, 0, 0, 0.85),
+        0 0 var(--glass-glow) rgba(255, 255, 255, 0.16),
+        inset 0 1px 1px rgba(255, 255, 255, 0.38),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.7);
+    }
+
+    .moderneo-btn:hover::before {
+      animation-duration: 2.2s;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.85));
+    }
+
+    .moderneo-btn:hover .moderneo-btn-inner {
+      border-color: rgba(255, 255, 255, 0.28);
+      background:
+        radial-gradient(120% 140% at 35% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 52%, rgba(0, 0, 0, 0.38) 100%),
+        rgba(30, 30, 35, 0.82);
+    }
+
+    .moderneo-btn:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    /* Moderneo Kinetic Letter-Swipe Motion */
+    .moderneo-text-wrap {
+      --motion-duration: 360ms;
+      --motion-easing: cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      display: inline-flex;
+      overflow: hidden;
+      line-height: 1.15;
+    }
+
+    .moderneo-char {
+      position: relative;
+      display: inline-block;
+      transition: transform var(--motion-duration) var(--motion-easing);
+      transition-delay: var(--char-delay, 0ms);
+      will-change: transform;
+    }
+
+    .moderneo-char-clone {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: inline-block;
+      transition: transform var(--motion-duration) var(--motion-easing);
+      transition-delay: var(--char-delay, 0ms);
+      will-change: transform;
+    }
+
+    /* Swipe From: Bottom (default) & Alternate */
+    .moderneo-char[data-from="bottom"] {
+      transform: translateY(0%);
+    }
+    .moderneo-char[data-from="bottom"] .moderneo-char-clone {
+      transform: translateY(115%);
+    }
+    .moderneo-btn:hover .moderneo-char[data-from="bottom"] {
+      transform: translateY(-115%);
+    }
+
+    /* Swipe From: Top */
+    .moderneo-char[data-from="top"] {
+      transform: translateY(0%);
+    }
+    .moderneo-char[data-from="top"] .moderneo-char-clone {
+      transform: translateY(-115%);
+    }
+    .moderneo-btn:hover .moderneo-char[data-from="top"] {
+      transform: translateY(115%);
+    }
+  </style>
+</head>
+<body class="bg-bgBase text-textPrimary selection:bg-textPrimary selection:text-bgBase">
+
+  <!-- Fullscreen Fluid Cursor Simulation Canvas -->
+  <canvas id="fluidCursorCanvas" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- =========================================================
+       1. FLOATING GLASSMORPHISM NAVBAR
+  ========================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 lg:px-10 pt-4 pointer-events-none">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 md:gap-4">
+      
+      <!-- Left: Mobile IGNAZIO Logo Pill + Desktop Language Switcher (ES | EN) -->
+      <div class="pointer-events-auto flex items-center justify-start md:w-48 shrink-0">
+        <!-- Mobile Only: IGNAZIO Brand Pill Top-Left -->
+        <a href="#top" aria-label="IGNAZIO"
+          class="md:hidden h-10 flex items-center bg-surface/85 backdrop-blur-md border border-borderHairline rounded-full px-3.5 shadow-lg shadow-black/30 text-textPrimary">
+          <svg viewBox="0 0 880 184" class="h-[13px] w-auto text-textPrimary fill-current block" aria-hidden="true">
+            <rect x="6" y="6" width="46" height="172" rx="3" ry="3" />
+            <path fill-rule="evenodd" d="M 105 6 H 175 A 3 3 0 0 1 177.12 6.88 L 203.12 32.88 A 3 3 0 0 1 204 35 V 63 A 3 3 0 0 1 201 66 H 161 A 3 3 0 0 1 158 63 V 47 A 3 3 0 0 0 155 44 H 121 A 3 3 0 0 0 118 47 V 137 A 3 3 0 0 0 121 140 H 155 A 3 3 0 0 0 158 137 V 111 A 3 3 0 0 0 155 108 H 139 A 3 3 0 0 1 136 105 V 79 A 3 3 0 0 1 139 76 H 201 A 3 3 0 0 1 204 79 V 149 A 3 3 0 0 1 203.12 151.12 L 177.12 177.12 A 3 3 0 0 1 175 178 H 105 A 3 3 0 0 1 102.88 177.12 L 76.88 151.12 A 3 3 0 0 1 76 149 V 35 A 3 3 0 0 1 76.88 32.88 L 102.88 6.88 A 3 3 0 0 1 105 6 Z" />
+            <path d="M 231 6 H 327 A 3 3 0 0 1 329.12 6.88 L 355.12 32.88 A 3 3 0 0 1 356 35 V 175 A 3 3 0 0 1 353 178 H 313 A 3 3 0 0 1 310 175 V 47 A 3 3 0 0 0 307 44 H 277 A 3 3 0 0 0 274 47 V 175 A 3 3 0 0 1 271 178 H 231 A 3 3 0 0 1 228 175 V 9 A 3 3 0 0 1 231 6 Z" />
+            <path fill-rule="evenodd" d="M 409 6 H 479 A 3 3 0 0 1 481.12 6.88 L 507.12 32.88 A 3 3 0 0 1 508 35 V 175 A 3 3 0 0 1 505 178 H 465 A 3 3 0 0 1 462 175 V 117 A 3 3 0 0 0 459 114 H 429 A 3 3 0 0 0 426 117 V 175 A 3 3 0 0 1 423 178 H 383 A 3 3 0 0 1 380 175 V 35 A 3 3 0 0 1 380.88 32.88 L 406.88 6.88 A 3 3 0 0 1 409 6 Z M 429 44 H 459 A 3 3 0 0 1 462 47 V 77 A 3 3 0 0 1 459 80 H 429 A 3 3 0 0 1 426 77 V 47 A 3 3 0 0 1 429 44 Z" />
+            <path d="M 535 6 H 623 A 3 3 0 0 1 625.12 6.88 L 651.12 32.88 A 3 3 0 0 1 651.55 36.56 L 586.54 135.79 A 2.5 2.5 0 0 0 588.6 140 H 649 A 3 3 0 0 1 652 143 V 175 A 3 3 0 0 1 649 178 H 561 A 3 3 0 0 1 558.88 177.12 L 532.88 151.12 A 3 3 0 0 1 532.45 147.44 L 597.46 48.21 A 2.5 2.5 0 0 0 595.4 44 H 535 A 3 3 0 0 1 532 41 V 9 A 3 3 0 0 1 535 6 Z" />
+            <rect x="676" y="6" width="46" height="172" rx="3" ry="3" />
+            <path fill-rule="evenodd" d="M 775 6 H 845 A 3 3 0 0 1 847.12 6.88 L 873.12 32.88 A 3 3 0 0 1 874 35 V 149 A 3 3 0 0 1 873.12 151.12 L 847.12 177.12 A 3 3 0 0 1 845 178 H 775 A 3 3 0 0 1 772.88 177.12 L 746.88 151.12 A 3 3 0 0 1 746 149 V 35 A 3 3 0 0 1 746.88 32.88 L 772.88 6.88 A 3 3 0 0 1 775 6 Z M 795 44 H 825 A 3 3 0 0 1 828 47 V 137 A 3 3 0 0 1 825 140 H 795 A 3 3 0 0 1 792 137 V 47 A 3 3 0 0 1 795 44 Z" />
+          </svg>
+        </a>
+
+        <!-- Desktop Language Switcher (ES | EN) -->
+        <div role="group" aria-label="Seleccionar idioma"
+          class="hidden md:flex h-10 items-center bg-surface/85 backdrop-blur-md border border-borderHairline rounded-full p-1 font-mono text-[11px] shadow-lg shadow-black/30">
+          <button type="button" id="langBtnEs" onclick="setLanguage('es')"
+            class="h-full px-2.5 rounded-full font-medium bg-textPrimary text-bgBase transition-colors cursor-pointer flex items-center">
+            ES
+          </button>
+          <button type="button" id="langBtnEn" onclick="setLanguage('en')"
+            class="h-full px-2.5 rounded-full font-medium text-textMuted hover:text-textPrimary transition-colors cursor-pointer flex items-center">
+            EN
+          </button>
+        </div>
+      </div>
+
+      <!-- Center: Mobile Language Switcher (ES | EN) + Desktop Unified Pill -->
+      <div class="pointer-events-auto flex items-center justify-center">
+        <!-- Mobile Only: Centered Language Switcher -->
+        <div role="group" aria-label="Seleccionar idioma"
+          class="md:hidden h-10 flex items-center bg-surface/85 backdrop-blur-md border border-borderHairline rounded-full p-1 font-mono text-[11px] shadow-lg shadow-black/30">
+          <button type="button" id="mobileLangBtnEs" onclick="setLanguage('es')"
+            class="h-full px-2.5 rounded-full font-medium bg-textPrimary text-bgBase transition-colors cursor-pointer flex items-center">
+            ES
+          </button>
+          <button type="button" id="mobileLangBtnEn" onclick="setLanguage('en')"
+            class="h-full px-2.5 rounded-full font-medium text-textMuted hover:text-textPrimary transition-colors cursor-pointer flex items-center">
+            EN
+          </button>
+        </div>
+
+        <!-- Desktop Only: Unified Brand Logo + Navigation Pill -->
+        <div class="hidden md:flex h-10 items-center bg-surface/85 backdrop-blur-md border border-borderHairline rounded-full pl-4 pr-1.5 shadow-lg shadow-black/30">
+          <a href="#top" aria-label="IGNAZIO" class="flex items-center font-extrabold tracking-tight text-base text-textPrimary pr-4">
+            <svg viewBox="0 0 880 184" class="h-[14px] w-auto text-textPrimary fill-current block" aria-hidden="true">
+              <rect x="6" y="6" width="46" height="172" rx="3" ry="3" />
+              <path fill-rule="evenodd" d="M 105 6 H 175 A 3 3 0 0 1 177.12 6.88 L 203.12 32.88 A 3 3 0 0 1 204 35 V 63 A 3 3 0 0 1 201 66 H 161 A 3 3 0 0 1 158 63 V 47 A 3 3 0 0 0 155 44 H 121 A 3 3 0 0 0 118 47 V 137 A 3 3 0 0 0 121 140 H 155 A 3 3 0 0 0 158 137 V 111 A 3 3 0 0 0 155 108 H 139 A 3 3 0 0 1 136 105 V 79 A 3 3 0 0 1 139 76 H 201 A 3 3 0 0 1 204 79 V 149 A 3 3 0 0 1 203.12 151.12 L 177.12 177.12 A 3 3 0 0 1 175 178 H 105 A 3 3 0 0 1 102.88 177.12 L 76.88 151.12 A 3 3 0 0 1 76 149 V 35 A 3 3 0 0 1 76.88 32.88 L 102.88 6.88 A 3 3 0 0 1 105 6 Z" />
+              <path d="M 231 6 H 327 A 3 3 0 0 1 329.12 6.88 L 355.12 32.88 A 3 3 0 0 1 356 35 V 175 A 3 3 0 0 1 353 178 H 313 A 3 3 0 0 1 310 175 V 47 A 3 3 0 0 0 307 44 H 277 A 3 3 0 0 0 274 47 V 175 A 3 3 0 0 1 271 178 H 231 A 3 3 0 0 1 228 175 V 9 A 3 3 0 0 1 231 6 Z" />
+              <path fill-rule="evenodd" d="M 409 6 H 479 A 3 3 0 0 1 481.12 6.88 L 507.12 32.88 A 3 3 0 0 1 508 35 V 175 A 3 3 0 0 1 505 178 H 465 A 3 3 0 0 1 462 175 V 117 A 3 3 0 0 0 459 114 H 429 A 3 3 0 0 0 426 117 V 175 A 3 3 0 0 1 423 178 H 383 A 3 3 0 0 1 380 175 V 35 A 3 3 0 0 1 380.88 32.88 L 406.88 6.88 A 3 3 0 0 1 409 6 Z M 429 44 H 459 A 3 3 0 0 1 462 47 V 77 A 3 3 0 0 1 459 80 H 429 A 3 3 0 0 1 426 77 V 47 A 3 3 0 0 1 429 44 Z" />
+              <path d="M 535 6 H 623 A 3 3 0 0 1 625.12 6.88 L 651.12 32.88 A 3 3 0 0 1 651.55 36.56 L 586.54 135.79 A 2.5 2.5 0 0 0 588.6 140 H 649 A 3 3 0 0 1 652 143 V 175 A 3 3 0 0 1 649 178 H 561 A 3 3 0 0 1 558.88 177.12 L 532.88 151.12 A 3 3 0 0 1 532.45 147.44 L 597.46 48.21 A 2.5 2.5 0 0 0 595.4 44 H 535 A 3 3 0 0 1 532 41 V 9 A 3 3 0 0 1 535 6 Z" />
+              <rect x="676" y="6" width="46" height="172" rx="3" ry="3" />
+              <path fill-rule="evenodd" d="M 775 6 H 845 A 3 3 0 0 1 847.12 6.88 L 873.12 32.88 A 3 3 0 0 1 874 35 V 149 A 3 3 0 0 1 873.12 151.12 L 847.12 177.12 A 3 3 0 0 1 845 178 H 775 A 3 3 0 0 1 772.88 177.12 L 746.88 151.12 A 3 3 0 0 1 746 149 V 35 A 3 3 0 0 1 746.88 32.88 L 772.88 6.88 A 3 3 0 0 1 775 6 Z M 795 44 H 825 A 3 3 0 0 1 828 47 V 137 A 3 3 0 0 1 825 140 H 795 A 3 3 0 0 1 792 137 V 47 A 3 3 0 0 1 795 44 Z" />
+            </svg>
+          </a>
+
+          <!-- Subtle Hairline Divider -->
+          <span aria-hidden="true" class="inline-block w-[1px] h-4 bg-borderHairline mr-1.5"></span>
+
+          <!-- Navigation Links -->
+          <nav aria-label="Navegación principal" class="flex items-center gap-1">
+            <a href="#proyectos" data-i18n="nav.projects" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-textSecondary hover:text-textPrimary hover:bg-surfaceHover transition-colors">
+              Proyectos
+            </a>
+            <a href="#servicios" data-i18n="nav.services" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-textSecondary hover:text-textPrimary hover:bg-surfaceHover transition-colors">
+              Servicios
+            </a>
+            <a href="#sobre-mi" data-i18n="nav.about" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-textSecondary hover:text-textPrimary hover:bg-surfaceHover transition-colors">
+              Sobre mí
+            </a>
+            <a href="#proceso" data-i18n="nav.process" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-textSecondary hover:text-textPrimary hover:bg-surfaceHover transition-colors">
+              Proceso
+            </a>
+            <a href="#faq" data-i18n="nav.faq" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-textSecondary hover:text-textPrimary hover:bg-surfaceHover transition-colors">
+              FAQ
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Right: Mobile Dropdown Menu Button + Desktop CTA Pill Button -->
+      <div class="pointer-events-auto flex items-center justify-end md:w-48 shrink-0">
+        <!-- Mobile Only: Dropdown Navigation Toggle Top-Right -->
+        <button type="button" id="mobileMenuToggle" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobileNavDropdown" aria-label="Abrir menú de navegación"
+          class="md:hidden h-10 w-10 rounded-full bg-surface/85 backdrop-blur-md border border-borderHairline text-textPrimary hover:bg-surfaceHover flex items-center justify-center shadow-lg shadow-black/30 transition-colors cursor-pointer">
+          <svg id="mobileMenuIconOpen" viewBox="0 0 24 24" class="w-4 h-4 stroke-current" fill="none" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg id="mobileMenuIconClose" viewBox="0 0 24 24" class="w-4 h-4 stroke-current hidden" fill="none" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+
+        <!-- Desktop Only: CTA Pill Button -->
+        <button type="button" onclick="openBriefModal()" class="hidden md:inline-flex moderneo-btn h-10 shrink-0 group cursor-pointer" data-swipe-from="bottom" data-duration="360" data-stagger="22">
+          <span class="moderneo-btn-inner h-full font-medium tracking-wide text-xs px-6 whitespace-nowrap gap-2.5">
+            <span data-i18n="nav.cta" class="moderneo-kinetic-label">Iniciar proyecto</span>
+            <span class="inline-block text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation Panel -->
+    <div id="mobileNavDropdown"
+      class="md:hidden hidden pointer-events-auto max-w-7xl mx-auto mt-2.5 bg-surface/95 backdrop-blur-xl border border-borderHairline rounded-[22px] p-4 shadow-2xl shadow-black/80">
+      <nav aria-label="Navegación móvil" class="flex flex-col gap-1">
+        <a href="#proyectos" onclick="closeMobileMenu()" data-i18n="nav.projects"
+          class="px-4 py-3 rounded-xl text-sm font-medium text-textSecondary hover:text-textPrimary hover:bg-surfaceHover transition-colors flex items-center justify-between">
+          <span>Proyectos</span>
+        </a>
+        <a href="#servicios" onclick="closeMobileMenu()" data-i18n="nav.services"
+          class="px-4 py-3 rounded-xl text-sm font-medium text-textSecondary hover:text-textPrimary hover:bg-surfaceHover transition-colors flex items-center justify-between">
+          <span>Servicios</span>
+        </a>
+        <a href="#sobre-mi" onclick="closeMobileMenu()" data-i18n="nav.about"
+          class="px-4 py-3 rounded-xl text-sm font-medium text-textSecondary hover:text-textPrimary hover:bg-surfaceHover transition-colors flex items-center justify-between">
+          <span>Sobre mí</span>
+        </a>
+        <a href="#proceso" onclick="closeMobileMenu()" data-i18n="nav.process"
+          class="px-4 py-3 rounded-xl text-sm font-medium text-textSecondary hover:text-textPrimary hover:bg-surfaceHover transition-colors flex items-center justify-between">
+          <span>Proceso</span>
+        </a>
+        <a href="#faq" onclick="closeMobileMenu()" data-i18n="nav.faq"
+          class="px-4 py-3 rounded-xl text-sm font-medium text-textSecondary hover:text-textPrimary hover:bg-surfaceHover transition-colors flex items-center justify-between">
+          <span>FAQ</span>
+        </a>
+      </nav>
+
+      <div class="mt-3 pt-3 border-t border-borderHairline">
+        <button type="button" onclick="closeMobileMenu(); openBriefModal();" class="moderneo-btn w-full h-11 group cursor-pointer" data-swipe-from="bottom" data-duration="360" data-stagger="22">
+          <span class="moderneo-btn-inner w-full h-full font-semibold tracking-wide text-xs px-5">
+            <span data-i18n="nav.cta" class="moderneo-kinetic-label">Iniciar proyecto</span>
+            <span class="inline-block text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. MONUMENTAL HERO SECTION ('IGNAZIO®')
+  ========================================================== -->
+  <section id="top" class="relative min-h-screen flex flex-col justify-between pt-28 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-10 border-b border-borderHairline overflow-hidden bg-arch-grid">
+    
+    <!-- Interactive Architectural Grid Canvas -->
+    <canvas id="heroGridCanvas" aria-hidden="true"></canvas>
+
+    <!-- Monochrome Silk / Organic Wave Background Atmosphere -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <svg class="animate-silk w-[140%] h-[140%] -left-[20%] -top-[20%] opacity-45" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="silkGlow1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3F3F46" stop-opacity="0.45" />
+            <stop offset="60%" stop-color="#27272A" stop-opacity="0.15" />
+            <stop offset="100%" stop-color="#111113" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="silkWaveStroke" x1="0" y1="0" x2="1440" y2="900" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.02" />
+            <stop offset="50%" stop-color="#A1A1AA" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
+        <ellipse cx="760" cy="420" rx="640" ry="340" fill="url(#silkGlow1)" />
+        <path d="M-120 560C180 390 420 690 760 470C1100 250 1280 510 1580 340" stroke="url(#silkWaveStroke)" stroke-width="95" stroke-linecap="round" />
+        <path d="M-100 660C240 480 480 770 830 530C1180 290 1320 580 1600 420" stroke="url(#silkWaveStroke)" stroke-width="40" stroke-linecap="round" />
+        <path d="M-80 320C280 180 540 440 890 250C1240 60 1360 310 1620 190" stroke="url(#silkWaveStroke)" stroke-width="65" stroke-linecap="round" />
+      </svg>
+      <!-- Vignette -->
+      <div class="absolute inset-0 bg-gradient-to-b from-bgBase/40 via-transparent to-bgBase"></div>
+    </div>
+
+    <!-- Top Technical Metadata Bar -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto pt-4 sm:pt-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-borderHairline/80 pb-4 text-[11px] sm:text-xs font-mono uppercase tracking-wider">
+        <div class="flex items-center text-textSecondary">
+          <span data-i18n="hero.metaLeft">ESTUDIO DIGITAL & BRANDING — MENDOZA, AR</span>
+        </div>
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#181B19]/90 border border-sage/35 text-sage text-[11px] tracking-normal shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-sage shrink-0"></span>
+          <span data-i18n="hero.availabilityNote">RESPUESTA EN MENOS DE 24 HS - CUPOS ABIERTOS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centered Editorial Stack: Massive Wordmark + Centered Copy + Rectangular Dual Buttons -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto my-auto py-12 sm:py-16 flex flex-col items-center text-center">
+      
+      <!-- 1. Massive Full-Width Centered Display Title -->
+      <div class="w-full select-none">
+        <h1 class="sr-only">IGNAZIO®</h1>
+        <div class="flex items-start justify-center gap-2 sm:gap-4 w-full text-[#FF2E2E]">
+          <!-- Custom Chamfered / Octagonal Display Wordmark with 3px corner radius -->
+          <svg viewBox="0 0 880 184" class="w-full max-w-[1220px] h-auto fill-current" aria-hidden="true">
+            <!-- I -->
+            <rect x="6" y="6" width="46" height="172" rx="3" ry="3" />
+            <!-- G (Octagonal outer + inner counter + spur with 3px rounded vertices) -->
+            <path fill-rule="evenodd" d="M 105 6 H 175 A 3 3 0 0 1 177.12 6.88 L 203.12 32.88 A 3 3 0 0 1 204 35 V 63 A 3 3 0 0 1 201 66 H 161 A 3 3 0 0 1 158 63 V 47 A 3 3 0 0 0 155 44 H 121 A 3 3 0 0 0 118 47 V 137 A 3 3 0 0 0 121 140 H 155 A 3 3 0 0 0 158 137 V 111 A 3 3 0 0 0 155 108 H 139 A 3 3 0 0 1 136 105 V 79 A 3 3 0 0 1 139 76 H 201 A 3 3 0 0 1 204 79 V 149 A 3 3 0 0 1 203.12 151.12 L 177.12 177.12 A 3 3 0 0 1 175 178 H 105 A 3 3 0 0 1 102.88 177.12 L 76.88 151.12 A 3 3 0 0 1 76 149 V 35 A 3 3 0 0 1 76.88 32.88 L 102.88 6.88 A 3 3 0 0 1 105 6 Z" />
+            <!-- N (Chamfered top-right shoulder, vertical legs with 3px rounded vertices) -->
+            <path d="M 231 6 H 327 A 3 3 0 0 1 329.12 6.88 L 355.12 32.88 A 3 3 0 0 1 356 35 V 175 A 3 3 0 0 1 353 178 H 313 A 3 3 0 0 1 310 175 V 47 A 3 3 0 0 0 307 44 H 277 A 3 3 0 0 0 274 47 V 175 A 3 3 0 0 1 271 178 H 231 A 3 3 0 0 1 228 175 V 9 A 3 3 0 0 1 231 6 Z" />
+            <!-- A (Octagonal arch + crossbar with 3px rounded vertices) -->
+            <path fill-rule="evenodd" d="M 409 6 H 479 A 3 3 0 0 1 481.12 6.88 L 507.12 32.88 A 3 3 0 0 1 508 35 V 175 A 3 3 0 0 1 505 178 H 465 A 3 3 0 0 1 462 175 V 117 A 3 3 0 0 0 459 114 H 429 A 3 3 0 0 0 426 117 V 175 A 3 3 0 0 1 423 178 H 383 A 3 3 0 0 1 380 175 V 35 A 3 3 0 0 1 380.88 32.88 L 406.88 6.88 A 3 3 0 0 1 409 6 Z M 429 44 H 459 A 3 3 0 0 1 462 47 V 77 A 3 3 0 0 1 459 80 H 429 A 3 3 0 0 1 426 77 V 47 A 3 3 0 0 1 429 44 Z" />
+            <!-- Z (Chamfered top-right & bottom-left corners matching reference with 3px rounded vertices) -->
+            <path d="M 535 6 H 623 A 3 3 0 0 1 625.12 6.88 L 651.12 32.88 A 3 3 0 0 1 651.55 36.56 L 586.54 135.79 A 2.5 2.5 0 0 0 588.6 140 H 649 A 3 3 0 0 1 652 143 V 175 A 3 3 0 0 1 649 178 H 561 A 3 3 0 0 1 558.88 177.12 L 532.88 151.12 A 3 3 0 0 1 532.45 147.44 L 597.46 48.21 A 2.5 2.5 0 0 0 595.4 44 H 535 A 3 3 0 0 1 532 41 V 9 A 3 3 0 0 1 535 6 Z" />
+            <!-- I -->
+            <rect x="676" y="6" width="46" height="172" rx="3" ry="3" />
+            <!-- O (Full octagonal block O with 3px rounded vertices) -->
+            <path fill-rule="evenodd" d="M 775 6 H 845 A 3 3 0 0 1 847.12 6.88 L 873.12 32.88 A 3 3 0 0 1 874 35 V 149 A 3 3 0 0 1 873.12 151.12 L 847.12 177.12 A 3 3 0 0 1 845 178 H 775 A 3 3 0 0 1 772.88 177.12 L 746.88 151.12 A 3 3 0 0 1 746 149 V 35 A 3 3 0 0 1 746.88 32.88 L 772.88 6.88 A 3 3 0 0 1 775 6 Z M 795 44 H 825 A 3 3 0 0 1 828 47 V 137 A 3 3 0 0 1 825 140 H 795 A 3 3 0 0 1 792 137 V 47 A 3 3 0 0 1 795 44 Z" />
+          </svg>
+          <span class="font-extrabold text-2xl sm:text-4xl lg:text-5xl leading-none mt-1 sm:mt-2 shrink-0">®</span>
+        </div>
+      </div>
+
+      <!-- 2. Centered Editorial Subtitle -->
+      <p id="heroSubtitleRich" class="mt-9 sm:mt-12 text-lg sm:text-2xl lg:text-[26px] font-normal text-textSecondary leading-[1.45] tracking-tight max-w-2xl">
+        Desarrollo <strong class="font-semibold text-textPrimary">soluciones digitales a medida</strong> para ayudar a marcas y negocios a <strong class="font-semibold text-textPrimary">destacar y crecer</strong> en el entorno digital.
+      </p>
+
+      <!-- 3. Centered Pill Dual CTA Buttons -->
+      <div class="mt-9 sm:mt-11 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto">
+        <a href="#proyectos"
+          class="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-textPrimary hover:bg-white text-bgBase font-semibold text-sm px-7 py-4 rounded-full transition-all duration-200 shadow-lg shadow-black/40">
+          <span data-i18n="hero.ctaSecondary">Ver nuestro trabajo</span>
+          <span class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+        </a>
+
+        <button type="button" onclick="openBriefModal()" class="moderneo-btn w-full sm:w-auto group cursor-pointer" data-swipe-from="bottom" data-duration="360" data-stagger="22">
+          <span class="moderneo-btn-inner w-full font-semibold tracking-wide text-sm px-7 py-3.5">
+            <span data-i18n="hero.ctaPrimary" class="moderneo-kinetic-label">Empezá tu proyecto</span>
+            <span class="inline-block text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+          </span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       KINETIC MARQUEE RIBBON (HERO -> SECTION 01)
+  ========================================================== -->
+  <div aria-hidden="true" class="marquee-ribbon relative bg-surface border-b border-borderHairline py-[21px] sm:py-[25px] overflow-hidden select-none">
+    <div id="kineticRibbonTrack" class="marquee-ribbon-track items-center">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </div>
+
+  <!-- =========================================================
+       3. SELECTED PROJECTS SECTION (STICKY STACKING CARDS)
+  ========================================================== -->
+  <section id="proyectos" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-10 bg-[#E8433A] text-[#111113] border-b border-black/15">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 sm:mb-20">
+        <div>
+          <span data-i18n="projects.kicker" class="font-mono text-xs uppercase tracking-widest text-[#111113]/65 block mb-3">
+            01 / PROYECTOS SELECCIONADOS
+          </span>
+          <h2 data-i18n="projects.heading" class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight text-[#111113] leading-[0.98]">
+            Trabajos recientes.
+          </h2>
+        </div>
+        <div class="flex flex-col items-start sm:items-end gap-4">
+          <p data-i18n="projects.subtitle" class="text-sm sm:text-base text-white/95 max-w-md leading-relaxed md:text-right">
+            Cada proyecto es una oportunidad para crear algo diferente. Acá podés conocer algunos de los trabajos en los que fui dando forma a nuevas ideas.
+          </p>
+          <a href="#todos-los-proyectos" onclick="openAllProjectsPage(event)"
+            class="w-fit inline-flex items-center gap-2 bg-[#111113] hover:bg-zinc-800 border border-black/20 rounded-full px-4 py-2 font-mono text-xs text-[#F4F4F5] transition-colors cursor-pointer">
+            <span data-i18n="projects.viewAll">Ver todos</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Sticky Stacking Cards Container -->
+      <div id="stackContainer" class="relative space-y-10 sm:space-y-16 pb-8">
+
+        <!-- CARD 01: UCODENT -->
+        <article data-stack-index="0"
+          class="stack-card sticky top-24 sm:top-28 bg-surface border border-borderHairline rounded-[24px] p-5 sm:p-8 lg:p-10 shadow-2xl shadow-black/60">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            
+            <!-- Left 60% (7 cols): Architectural UI Mockup Preview -->
+            <div class="lg:col-span-7">
+              <div onclick="openCaseStudy(0)" data-cursor-label="VER CASO ↗" data-cursor-label-en="VIEW CASE ↗"
+                class="group relative aspect-[16/10] rounded-2xl bg-[#121215] border border-borderHairline overflow-hidden cursor-pointer p-5 sm:p-8 flex flex-col justify-between">
+                <!-- Subtle grid inside mockup -->
+                <div class="absolute inset-0 bg-arch-grid opacity-60"></div>
+                
+                <!-- Browser Window Mockup -->
+                <div class="relative z-10 w-full h-full rounded-xl bg-[#1C1C20] border border-zinc-700/60 shadow-2xl overflow-hidden flex flex-col transition-transform duration-500 group-hover:scale-[1.03]">
+                  <!-- Browser Bar -->
+                  <div class="px-4 py-2.5 border-b border-zinc-800 flex items-center justify-between bg-[#161619]">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                    </div>
+                    <span class="font-mono text-[10px] text-zinc-500">ucodent.com.ar</span>
+                    <span class="w-8"></span>
+                  </div>
+                  <!-- Mockup Content -->
+                  <div class="p-5 sm:p-7 flex-1 flex flex-col justify-between bg-gradient-to-br from-[#1F1F24] to-[#141417]">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold tracking-tight text-sm sm:text-base text-zinc-100">UCODENT<span class="text-sky-400">.</span></span>
+                      <span class="px-3 py-1 rounded-full bg-sky-400/15 border border-sky-400/30 text-sky-300 font-mono text-[10px]">Reservar Turno</span>
+                    </div>
+                    <div class="my-auto py-3">
+                      <span class="font-mono text-[10px] text-zinc-400 uppercase tracking-wider">Odontología & Estética Clínica</span>
+                      <h4 class="text-lg sm:text-2xl font-bold text-white tracking-tight mt-1 max-w-sm">
+                        Precisión clínica con una experiencia digital sin fricciones.
+                      </h4>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2.5 pt-2 border-t border-zinc-800/80">
+                      <div class="bg-zinc-900/90 border border-zinc-800 rounded-lg p-2.5">
+                        <span class="font-mono text-[9px] text-zinc-500 block">01</span>
+                        <span class="text-[11px] font-medium text-zinc-200">Turnos Online</span>
+                      </div>
+                      <div class="bg-zinc-900/90 border border-zinc-800 rounded-lg p-2.5">
+                        <span class="font-mono text-[9px] text-zinc-500 block">02</span>
+                        <span class="text-[11px] font-medium text-zinc-200">Especialidades</span>
+                      </div>
+                      <div class="bg-zinc-900/90 border border-zinc-800 rounded-lg p-2.5">
+                        <span class="font-mono text-[9px] text-zinc-500 block">03</span>
+                        <span class="text-[11px] font-medium text-zinc-200">Sedes & Staff</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 40% (5 cols): Metadata & Goal-Oriented Summary -->
+            <div class="lg:col-span-5 flex flex-col justify-between h-full space-y-6">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="font-mono text-sm font-medium text-textPrimary">01</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-bgBase border border-borderHairline font-mono text-[11px] text-textSecondary">2026</span>
+                  </div>
+                </div>
+
+                <h3 data-i18n="projects.p1Title" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-textPrimary mb-3">
+                  Ucodent Clínica
+                </h3>
+                <p data-i18n="projects.p1Desc" class="text-sm sm:text-base text-textSecondary leading-relaxed">
+                  Diseño y desarrollo del sitio web para presentar sus servicios con claridad, generar confianza, fortalecer su presencia digital y mejorar la conversión.
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-borderHairline flex items-center justify-between gap-3">
+                <button type="button" onclick="openCaseStudy(0)"
+                  class="group inline-flex items-center gap-3 text-sm font-semibold text-textPrimary cursor-pointer shrink-0">
+                  <span class="w-10 h-10 rounded-full bg-textPrimary text-bgBase flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-hover:rotate-12">
+                    ↗
+                  </span>
+                  <span data-i18n="projects.viewCase" class="group-hover:underline">Ver caso de estudio</span>
+                </button>
+                <span class="font-mono text-[11px] text-textMuted uppercase tracking-wider text-right">WEB CORPORATIVA</span>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- CARD 02: PARANOID -->
+        <article data-stack-index="1"
+          class="stack-card sticky top-28 sm:top-32 bg-surface border border-borderHairline rounded-[24px] p-5 sm:p-8 lg:p-10 shadow-2xl shadow-black/70">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            
+            <!-- Left 60% (7 cols): E-commerce & Vintage Apparel Mockup -->
+            <div class="lg:col-span-7">
+              <div onclick="openCaseStudy(1)" data-cursor-label="VER CASO ↗" data-cursor-label-en="VIEW CASE ↗"
+                class="group relative aspect-[16/10] rounded-2xl bg-[#121215] border border-borderHairline overflow-hidden cursor-pointer p-5 sm:p-8 flex flex-col justify-between">
+                <div class="absolute inset-0 bg-arch-grid opacity-60"></div>
+
+                <div class="relative z-10 w-full h-full rounded-xl bg-[#1A1817] border border-stone-700/60 shadow-2xl overflow-hidden flex flex-col transition-transform duration-500 group-hover:scale-[1.03]">
+                  <div class="px-4 py-2.5 border-b border-stone-800 flex items-center justify-between bg-[#141312]">
+                    <span class="font-mono text-[10px] tracking-widest text-amber-200/90">PARANOID — MUSIC & APPAREL</span>
+                    <span class="font-mono text-[10px] text-stone-400">DROP 04 / VINYLS</span>
+                  </div>
+                  <div class="p-5 sm:p-7 flex-1 flex flex-col justify-between bg-gradient-to-br from-[#231F1D] via-[#181615] to-[#111010]">
+                    <div class="flex items-start justify-between gap-4">
+                      <div>
+                        <span class="px-2 py-0.5 rounded bg-amber-300/15 text-amber-200 font-mono text-[10px]">EDICIÓN LIMITADA</span>
+                        <h4 class="text-xl sm:text-3xl font-extrabold text-stone-100 tracking-tighter uppercase mt-2">
+                          Analog Sound & Streetwear
+                        </h4>
+                      </div>
+                      <!-- Vinyl disc graphic -->
+                      <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-zinc-900 border-4 border-zinc-700 flex items-center justify-center shrink-0 shadow-inner">
+                        <div class="w-5 h-5 rounded-full bg-amber-300/80 flex items-center justify-center">
+                          <div class="w-1.5 h-1.5 rounded-full bg-zinc-950"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 mt-4">
+                      <div class="rounded-lg bg-stone-900/90 border border-stone-800 p-2.5">
+                        <div class="h-10 rounded bg-gradient-to-tr from-amber-900/40 to-stone-700/40 mb-2"></div>
+                        <p class="font-mono text-[10px] text-stone-200 truncate">Heavyweight Tee</p>
+                        <p class="font-mono text-[9px] text-stone-500">$42.000</p>
+                      </div>
+                      <div class="rounded-lg bg-stone-900/90 border border-stone-800 p-2.5">
+                        <div class="h-10 rounded bg-gradient-to-tr from-stone-700/50 to-zinc-600/40 mb-2"></div>
+                        <p class="font-mono text-[10px] text-stone-200 truncate">LP Pressing '94</p>
+                        <p class="font-mono text-[9px] text-stone-500">$58.000</p>
+                      </div>
+                      <div class="rounded-lg bg-stone-900/90 border border-stone-800 p-2.5">
+                        <div class="h-10 rounded bg-gradient-to-tr from-orange-900/40 to-stone-700/40 mb-2"></div>
+                        <p class="font-mono text-[10px] text-stone-200 truncate">Cassette Boxset</p>
+                        <p class="font-mono text-[9px] text-stone-500">$31.000</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 40% (5 cols) -->
+            <div class="lg:col-span-5 flex flex-col justify-between h-full space-y-6">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="font-mono text-sm font-medium text-textPrimary">02</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-bgBase border border-borderHairline font-mono text-[11px] text-textSecondary">2026</span>
+                  </div>
+                </div>
+
+                <h3 data-i18n="projects.p2Title" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-textPrimary mb-3">
+                  Paranoid Music Shop
+                </h3>
+                <p data-i18n="projects.p2Desc" class="text-sm sm:text-base text-textSecondary leading-relaxed">
+                  Dirección de arte, identidad digital y tienda online con estética vintage para marca independiente de música e indumentaria.
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-borderHairline flex items-center justify-between gap-3">
+                <button type="button" onclick="openCaseStudy(1)"
+                  class="group inline-flex items-center gap-3 text-sm font-semibold text-textPrimary cursor-pointer shrink-0">
+                  <span class="w-10 h-10 rounded-full bg-textPrimary text-bgBase flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-hover:rotate-12">
+                    ↗
+                  </span>
+                  <span data-i18n="projects.viewCase" class="group-hover:underline">Ver caso de estudio</span>
+                </button>
+                <span class="font-mono text-[11px] text-textMuted uppercase tracking-wider text-right">E-COMMERCE • ART DIRECTION</span>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- CARD 03: CHEF CONSULTORÍA & PORTFOLIO -->
+        <article data-stack-index="2"
+          class="stack-card sticky top-32 sm:top-36 bg-surface border border-borderHairline rounded-[24px] p-5 sm:p-8 lg:p-10 shadow-2xl shadow-black/80">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            
+            <!-- Left 60% (7 cols): Culinary Consulting & Portfolio Web Mockup -->
+            <div class="lg:col-span-7">
+              <div onclick="openCaseStudy(2)" data-cursor-label="VER CASO ↗" data-cursor-label-en="VIEW CASE ↗"
+                class="group relative aspect-[16/10] rounded-2xl bg-[#121215] border border-borderHairline overflow-hidden cursor-pointer p-5 sm:p-8 flex flex-col justify-between">
+                <div class="absolute inset-0 bg-arch-grid opacity-60"></div>
+
+                <div class="relative z-10 w-full h-full rounded-xl bg-[#191817] border border-zinc-700/60 shadow-2xl overflow-hidden flex flex-col transition-transform duration-500 group-hover:scale-[1.03]">
+                  <!-- Browser Bar -->
+                  <div class="px-4 py-2.5 border-b border-zinc-800 flex items-center justify-between bg-[#141312]">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                    </div>
+                    <span class="font-mono text-[10px] text-zinc-400">atelierculinario.com</span>
+                    <span class="font-mono text-[9px] text-amber-300/80 uppercase">CHEF & CONSULTING</span>
+                  </div>
+
+                  <!-- Mockup Editorial Content -->
+                  <div class="p-5 sm:p-7 flex-1 flex flex-col justify-between bg-gradient-to-br from-[#201D1A] via-[#161514] to-[#111112]">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-mono text-[10px] uppercase tracking-widest text-amber-200/85">CULINARY DIRECTION</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-amber-200/10 border border-amber-200/25 text-amber-200 font-mono text-[9px]">Agendar Consultoría</span>
+                    </div>
+
+                    <div class="my-auto py-2">
+                      <h4 class="text-lg sm:text-2xl font-bold text-[#F4F1EA] tracking-tight max-w-md leading-snug">
+                        Consultoría gastronómica, desarrollo de menú y dirección culinaria.
+                      </h4>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 pt-2.5 border-t border-zinc-800/80">
+                      <div class="bg-zinc-900/90 border border-zinc-800 rounded-lg p-2.5">
+                        <span class="font-mono text-[9px] text-amber-200/75 block">01</span>
+                        <span class="text-[11px] font-medium text-zinc-200">Consultoría</span>
+                      </div>
+                      <div class="bg-zinc-900/90 border border-zinc-800 rounded-lg p-2.5">
+                        <span class="font-mono text-[9px] text-amber-200/75 block">02</span>
+                        <span class="text-[11px] font-medium text-zinc-200">Portfolio</span>
+                      </div>
+                      <div class="bg-zinc-900/90 border border-zinc-800 rounded-lg p-2.5">
+                        <span class="font-mono text-[9px] text-amber-200/75 block">03</span>
+                        <span class="text-[11px] font-medium text-zinc-200">Experiencia</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 40% (5 cols) -->
+            <div class="lg:col-span-5 flex flex-col justify-between h-full space-y-6">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="font-mono text-sm font-medium text-textPrimary">03</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-bgBase border border-borderHairline font-mono text-[11px] text-textSecondary">2026</span>
+                  </div>
+                </div>
+
+                <h3 data-i18n="projects.p3Title" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-textPrimary mb-3">
+                  Servicios & Consultorías
+                </h3>
+                <p data-i18n="projects.p3Desc" class="text-sm sm:text-base text-textSecondary leading-relaxed">
+                  Sitio web editorial para chef consultor que presenta sus servicios gastronómicos, portafolio de platos y proyectos, y trayectoria profesional en una experiencia sobria y persuasiva.
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-borderHairline flex items-center justify-between gap-3">
+                <button type="button" onclick="openCaseStudy(2)"
+                  class="group inline-flex items-center gap-3 text-sm font-semibold text-textPrimary cursor-pointer shrink-0">
+                  <span class="w-10 h-10 rounded-full bg-textPrimary text-bgBase flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-hover:rotate-12">
+                    ↗
+                  </span>
+                  <span data-i18n="projects.viewCase" class="group-hover:underline">Ver caso de estudio</span>
+                </button>
+                <span class="font-mono text-[11px] text-textMuted uppercase tracking-wider text-right">WEB SERVICIOS • CONSULTORÍA</span>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. SERVICES / CAPABILITIES SECTION (STICKY 2-COLUMN STACK)
+  ========================================================== -->
+  <section id="servicios" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-10 bg-[#111113] border-b border-borderHairline">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
+
+      <!-- Left Sticky Editorial Column (4 cols) -->
+      <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#FF2E2E] inline-block"></span>
+          <span data-i18n="services.kicker" class="font-mono text-xs uppercase tracking-widest text-textPrimary">
+            02 / SERVICIOS
+          </span>
+        </div>
+
+        <h2 data-i18n="services.heading" class="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold uppercase tracking-tight text-white leading-[0.98]">
+          ¿CÓMO PODEMOS DARLE FORMA A TU PROYECTO?
+        </h2>
+
+        <div class="pt-1">
+          <button type="button" onclick="openBriefModal()"
+            class="group inline-flex items-center gap-3 bg-transparent hover:bg-[#FF2E2E] border border-white/15 hover:border-[#FF2E2E] rounded-full px-6 py-3.5 font-mono text-xs uppercase tracking-wider text-white hover:text-[#09090B] font-medium transition-all duration-200 cursor-pointer">
+            <span data-i18n="services.cta">Consultar</span>
+            <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column (8 cols): Sticky Stacking Service Cards -->
+      <div id="servicesStackList" class="lg:col-span-8 space-y-6 pb-6">
+        <!-- Populated dynamically via JS (ES / EN) -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. STATS BAR (PLACED AFTER SERVICES)
+  ========================================================== -->
+  <section id="statsBarSection" aria-label="Métricas clave del estudio" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-10 border-b border-borderHairline">
+    <div class="max-w-7xl mx-auto">
+      <div class="bg-[#09090B] border border-borderHairline rounded-[26px] sm:rounded-[30px] overflow-hidden shadow-2xl shadow-black/50">
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-borderHairline/70">
+          
+          <!-- Stat 01 -->
+          <div onclick="replaySingleStat(this)"
+            class="stat-pill-cell group py-9 sm:py-12 px-6 flex flex-col items-center justify-center text-center hover:bg-surface/60 transition-colors duration-300 cursor-pointer select-none">
+            <p class="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-tight text-textPrimary leading-none flex items-baseline justify-center">
+              <span class="stat-counter transition-transform duration-300 group-hover:scale-105" data-target="100">100</span><span class="text-2xl sm:text-3xl font-normal text-textMuted group-hover:text-[#FF2E2E] transition-colors duration-300 ml-0.5">%</span>
+            </p>
+            <p data-i18n="stats.s1Label" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-textMuted group-hover:text-textSecondary transition-colors mt-3.5">
+              DISEÑO A MEDIDA
+            </p>
+          </div>
+
+          <!-- Stat 02 -->
+          <div onclick="replaySingleStat(this)"
+            class="stat-pill-cell group py-9 sm:py-12 px-6 flex flex-col items-center justify-center text-center hover:bg-surface/60 transition-colors duration-300 cursor-pointer select-none">
+            <p class="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-tight text-textPrimary leading-none flex items-baseline justify-center">
+              <span class="stat-counter transition-transform duration-300 group-hover:scale-105" data-range-from="2" data-range-to="4">2–4</span><span data-i18n="stats.s2Unit" class="text-xl sm:text-2xl font-normal text-textMuted group-hover:text-[#FF2E2E] transition-colors duration-300 ml-1.5">SEM</span>
+            </p>
+            <p data-i18n="stats.s2Label" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-textMuted group-hover:text-textSecondary transition-colors mt-3.5">
+              ENTREGA ÁGIL
+            </p>
+          </div>
+
+          <!-- Stat 03 -->
+          <div onclick="replaySingleStat(this)"
+            class="stat-pill-cell group py-9 sm:py-12 px-6 flex flex-col items-center justify-center text-center hover:bg-surface/60 transition-colors duration-300 cursor-pointer select-none">
+            <p class="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-tight text-textPrimary leading-none flex items-baseline justify-center">
+              <span class="stat-counter transition-transform duration-300 group-hover:scale-105" data-target="99">99</span><span class="text-2xl sm:text-3xl font-normal text-textMuted group-hover:text-[#FF2E2E] transition-colors duration-300 ml-0.5">%</span>
+            </p>
+            <p data-i18n="stats.s3Label" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-textMuted group-hover:text-textSecondary transition-colors mt-3.5">
+              CLIENTES SATISFECHOS
+            </p>
+          </div>
+
+          <!-- Stat 04 -->
+          <div onclick="replaySingleStat(this)"
+            class="stat-pill-cell group py-9 sm:py-12 px-6 flex flex-col items-center justify-center text-center hover:bg-surface/60 transition-colors duration-300 cursor-pointer select-none">
+            <p class="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-tight text-textPrimary leading-none flex items-baseline justify-center">
+              <span class="stat-counter transition-transform duration-300 group-hover:scale-105" data-pair-left="1" data-pair-right="1">1</span><span data-i18n="stats.s4Mid" class="text-xl sm:text-2xl font-normal text-textMuted group-hover:text-[#FF2E2E] transition-colors duration-300 mx-1.5">a</span><span class="stat-counter-secondary transition-transform duration-300 group-hover:scale-105">1</span>
+            </p>
+            <p data-i18n="stats.s4Label" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-textMuted group-hover:text-textSecondary transition-colors mt-3.5">
+              TRATO DIRECTO
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. CLIENT TESTIMONIALS SECTION (DUAL INFINITE TICKER)
+  ========================================================== -->
+  <section id="testimonios" class="py-24 sm:py-32 bg-[#E8433A] text-[#111113] border-b border-black/15 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 mb-14">
+      <span data-i18n="testimonials.kicker" class="font-mono text-xs uppercase tracking-widest text-[#111113]/65 block mb-3">
+        03 / TESTIMONIOS
+      </span>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <h2 data-i18n="testimonials.heading" class="font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-[#111113] leading-[1.02]">
+          LO QUE DICE LA GENTE
+        </h2>
+      </div>
+    </div>
+
+    <!-- Dual Ticker Wrapper with Side Gradient Masks -->
+    <div class="ticker-wrapper mask-edges space-y-5 select-none">
+
+    <!-- Dual Ticker Wrapper with Side Gradient Masks -->
+    <div data-cursor-label="PAUSADO" data-cursor-label-en="PAUSED" class="ticker-wrapper mask-edges space-y-5 select-none">
+      
+      <!-- ROW 1: Moves Left -->
+      <div id="tickerRow1" class="ticker-track-left gap-5 px-2.5">
+        <!-- Populated dynamically via JS for seamless duplication -->
+      </div>
+
+      <!-- ROW 2: Moves Right -->
+      <div id="tickerRow2" class="ticker-track-right gap-5 px-2.5">
+        <!-- Populated dynamically via JS for seamless duplication -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CROSSED DIAGONAL MARQUEE RIBBON (BETWEEN SECTION 03 & 04)
+  ========================================================== -->
+  <div aria-hidden="true" class="crossed-ribbon-wrapper relative w-full h-24 sm:h-28 bg-bgBase border-b border-borderHairline overflow-hidden select-none flex items-center">
+    <!-- Top Straight Horizontal Accent Strip -->
+    <div class="absolute top-0 inset-x-0 h-16 sm:h-[72px] bg-[#F8EBCB] pointer-events-none"></div>
+
+    <!-- Diagonal Dark Foreground Strip -->
+    <div class="relative z-10 w-[114%] -ml-[7%] h-12 sm:h-14 bg-[#18181B] border-y border-zinc-800 -rotate-[1deg] flex items-center overflow-hidden shadow-2xl shadow-black/75">
+      <div id="heroCrossedRibbonTrack" class="crossed-ribbon-track items-center">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7. ABOUT ME SECTION ('SOBRE MÍ' — ARCHITECTURAL GRID)
+  ========================================================== -->
+  <section id="sobre-mi" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-10 border-b border-borderHairline">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Framed Architectural Container -->
+      <div class="border border-borderHairline rounded-[24px] overflow-hidden bg-surface/40">
+        
+        <!-- Top Bar -->
+        <div class="px-6 sm:px-8 py-4 border-b border-borderHairline flex items-center justify-between font-mono text-xs uppercase tracking-wider text-textMuted">
+          <span data-i18n="about.kicker">04 / SOBRE MÍ</span>
+          <span data-i18n="about.roleTop" class="text-textSecondary">DISEÑADOR & FUNDADOR</span>
+        </div>
+
+        <!-- 2-Column Split (40% / 60%) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          
+          <!-- Left Column (40% -> 5 cols): Monochrome Editorial Portrait -->
+          <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 border-b lg:border-b-0 lg:border-r border-borderHairline flex flex-col justify-between bg-surface/70">
+            <div class="relative aspect-[4/4.5] rounded-2xl bg-[#141416] border border-borderHairline overflow-hidden flex items-center justify-center">
+              <!-- High-Contrast Monochrome Editorial Portrait Illustration / Avatar -->
+              <svg viewBox="0 0 400 450" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="bgPortrait" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#27272A" />
+                    <stop offset="100%" stop-color="#111113" />
+                  </linearGradient>
+                  <radialGradient id="studioRimLight" cx="30%" cy="25%" r="65%">
+                    <stop offset="0%" stop-color="#F4F4F5" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#111113" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <rect width="400" height="450" fill="url(#bgPortrait)" />
+                <rect width="400" height="450" fill="url(#studioRimLight)" />
+                <!-- Architectural subtle circles -->
+                <circle cx="200" cy="185" r="135" stroke="#3F3F46" stroke-width="1" stroke-dasharray="4 4" fill="none" />
+                <!-- Stylized Monochrome Silhouette / Designer Portrait -->
+                <path d="M85 450C85 365 132 322 200 322C268 322 315 365 315 450" fill="#18181B" stroke="#52525B" stroke-width="1.5" />
+                <path d="M168 275H232V335C232 348 218 358 200 358C182 358 168 348 168 335V275Z" fill="#D4D4D8" />
+                <!-- Head -->
+                <rect x="148" y="138" width="104" height="142" rx="52" fill="#E4E4E7" />
+                <!-- Hair / Cap editorial minimal -->
+                <path d="M144 176C144 134 168 112 202 112C236 112 258 134 256 176C245 156 226 148 200 148C174 148 155 156 144 176Z" fill="#18181B" />
+                <!-- Minimalist Glasses Frame -->
+                <rect x="160" y="188" width="33" height="22" rx="6" fill="none" stroke="#18181B" stroke-width="3" />
+                <rect x="207" y="188" width="33" height="22" rx="6" fill="none" stroke="#18181B" stroke-width="3" />
+                <line x1="193" y1="198" x2="207" y2="198" stroke="#18181B" stroke-width="3" />
+                <!-- Subtle expression -->
+                <path d="M188 238C194 243 206 243 212 238" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                <!-- Collar detail -->
+                <path d="M150 330L200 375L250 330" stroke="#71717A" stroke-width="1.5" fill="none" />
+              </svg>
+
+              <!-- Floating Studio Tag inside Portrait -->
+              <div class="absolute bottom-3.5 left-3.5 right-3.5 bg-bgBase/85 backdrop-blur-md border border-borderHairline rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+                <span data-i18n="about.badge" class="font-mono text-[11px] text-textPrimary">Nacho — Director Creativo</span>
+                <span class="w-2 h-2 rounded-full bg-sage"></span>
+              </div>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between font-mono text-[11px] text-textMuted uppercase tracking-wider">
+              <span>MENDOZA, AR</span>
+              <span>32°53'S 68°50'W</span>
+            </div>
+          </div>
+
+          <!-- Right Column (60% -> 7 cols): Manifesto -->
+          <div class="lg:col-span-7 flex flex-col justify-center">
+            <div class="p-6 sm:p-10 lg:p-12 space-y-6">
+              <h2 data-i18n="about.heading" class="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold uppercase tracking-tight text-textPrimary leading-[1.06]">
+                Hola, soy Ignacio Quiroga, diseñador web. <span class="text-textSecondary">Transformo ideas en soluciones digitales para marcas que buscan crecer.</span>
+              </h2>
+
+              <div class="space-y-4 text-sm sm:text-base text-textSecondary leading-relaxed max-w-2xl">
+                <p data-i18n="about.p1">
+                  Mi camino en el mundo digital comenzó en 2023, a partir de una oportunidad laboral que despertó mi interés por el diseño y la tecnología.
+                </p>
+                <p data-i18n="about.p2">
+                  Hoy, mi trabajo consiste en ayudar a personas, profesionales y negocios a llevar sus ideas al mundo digital, transformándolas en soluciones que combinan estética, funcionalidad y estrategia.
+                </p>
+                <p data-i18n="about.p3">
+                  Creo que un buen trabajo web no tiene que ser solamente atractivo. Tiene que tener un propósito, resolver necesidades reales, comunicar el valor de una marca y convertirse en una herramienta que ayude a impulsar un negocio.
+                </p>
+                <p data-i18n="about.p4">
+                  Trabajo de manera independiente y mantengo un trato directo con cada persona que confía en mí. Desde las primeras ideas hasta el resultado final, con un proceso claro, personalizado y enfocado en conseguir resultados.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. PROCESO DE TRABAJO (HOW I WORK)
+  ========================================================== -->
+  <section id="proceso" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-10 bg-[#E8433A] text-[#111113] border-b border-black/15">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- 2-Column Editorial Header -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-16 sm:mb-24">
+        <div class="lg:col-span-7">
+          <span data-i18n="process.kicker" class="font-mono text-xs uppercase tracking-widest text-[#111113]/75 block mb-4">
+            05 / PROCESO DE TRABAJO
+          </span>
+          <h2 data-i18n="process.heading" class="font-display text-4xl sm:text-6xl lg:text-[64px] font-extrabold uppercase tracking-tight text-[#111113] leading-[0.98]">
+            Cuatro etapas para dar forma a cada proyecto.
+          </h2>
+        </div>
+        <div class="lg:col-span-5 lg:pb-1">
+          <p data-i18n="process.subtitle" class="text-sm sm:text-base text-white/95 leading-relaxed max-w-md lg:ml-auto">
+            Organizo cada proyecto en cuatro etapas bien definidas para trabajar con organización, mantener una comunicación fluida y conseguir resultados sin complicaciones.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4-Column Open Typographic Grid with Giant Interactive Numbers -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+        
+        <!-- FASE 01 -->
+        <article class="group flex flex-col">
+          <span class="block font-poppins font-extrabold text-[6.25rem] sm:text-[8rem] lg:text-[10rem] leading-[0.85] tracking-tightest text-[#111113] select-none">
+            01
+          </span>
+          <div class="h-[1px] w-full bg-[#111113]/20 group-hover:bg-[#111113]/70 transition-colors duration-300 my-6"></div>
+          <h3 data-i18n="process.p1Title" class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-[#111113] mb-3">
+            Descubrimiento & Estrategia
+          </h3>
+          <p data-i18n="process.p1Desc" class="text-sm text-white/95 leading-relaxed">
+            Analizamos tu marca, audiencia y objetivos en una sesión inicial para definir arquitectura, referencias y alcance exacto.
+          </p>
+        </article>
+
+        <!-- FASE 02 -->
+        <article class="group flex flex-col">
+          <span class="block font-poppins font-extrabold text-[6.25rem] sm:text-[8rem] lg:text-[10rem] leading-[0.85] tracking-tightest text-[#F2F2F2] group-hover:text-[#111113] transition-colors duration-300 select-none">
+            02
+          </span>
+          <div class="h-[1px] w-full bg-[#111113]/20 group-hover:bg-[#111113]/70 transition-colors duration-300 my-6"></div>
+          <h3 data-i18n="process.p2Title" class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-[#111113] mb-3">
+            Diseño & Experiencia
+          </h3>
+          <p data-i18n="process.p2Desc" class="text-sm text-white/95 leading-relaxed">
+            Damos forma a la idea y la convertimos en una experiencia visual. Definimos la estructura y la identidad digital, cuidando cada detalle para que el diseño y la funcionalidad trabajen en conjunto, creando una web intuitiva, atractiva y coherente con tu negocio.
+          </p>
+        </article>
+
+        <!-- FASE 03 -->
+        <article class="group flex flex-col">
+          <span class="block font-poppins font-extrabold text-[6.25rem] sm:text-[8rem] lg:text-[10rem] leading-[0.85] tracking-tightest text-[#F2F2F2] group-hover:text-[#111113] transition-colors duration-300 select-none">
+            03
+          </span>
+          <div class="h-[1px] w-full bg-[#111113]/20 group-hover:bg-[#111113]/70 transition-colors duration-300 my-6"></div>
+          <h3 data-i18n="process.p3Title" class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-[#111113] mb-3">
+            Desarrollo Web
+          </h3>
+          <p data-i18n="process.p3Desc" class="text-sm text-white/95 leading-relaxed">
+            Convertimos el diseño en una solución digital sólida y funcional. Construimos cada sección, integramos las funcionalidades necesarias y optimizamos el rendimiento para lograr una web eficiente, intuitiva y preparada para crecer.
+          </p>
+        </article>
+
+        <!-- FASE 04 -->
+        <article class="group flex flex-col">
+          <span class="block font-poppins font-extrabold text-[6.25rem] sm:text-[8rem] lg:text-[10rem] leading-[0.85] tracking-tightest text-[#F2F2F2] group-hover:text-[#111113] transition-colors duration-300 select-none">
+            04
+          </span>
+          <div class="h-[1px] w-full bg-[#111113]/20 group-hover:bg-[#111113]/70 transition-colors duration-300 my-6"></div>
+          <h3 data-i18n="process.p4Title" class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-[#111113] mb-3">
+            Lanzamiento & Entrega
+          </h3>
+          <p data-i18n="process.p4Desc" class="text-sm text-white/95 leading-relaxed">
+            Conectamos tu dominio, realizamos pruebas finales y te entrego el control total junto con una guía breve para editar contenidos.
+          </p>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       9. FAQ SECTION (2-COLUMN STICKY EDITORIAL ACCORDION)
+  ========================================================== -->
+  <section id="faq" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-10 border-b border-borderHairline">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
+      
+      <!-- Left Sticky Column (35% -> 4 cols) -->
+      <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
+        <span data-i18n="faq.kicker" class="font-mono text-xs uppercase tracking-widest text-textMuted block">
+          06 / PREGUNTAS FRECUENTES
+        </span>
+        <h2 data-i18n="faq.heading" class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-textPrimary leading-[1.04]">
+          PREGUNTAS Y RESPUESTAS
+        </h2>
+        <p data-i18n="faq.subtitle" class="text-sm sm:text-base text-textSecondary leading-relaxed">
+          Todo lo que necesitás saber sobre tiempos, metodología y entregables antes de iniciar tu proyecto.
+        </p>
+        <div class="pt-2">
+          <a href="https://wa.me/5492622683705" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-textPrimary hover:text-textSecondary border-b border-textPrimary/40 pb-1 transition-colors cursor-pointer">
+            <span data-i18n="faq.cta">¿Tenés otra duda? Escribime por WhatsApp</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column (65% -> 8 cols): 5 Numbered Accordion Items -->
+      <div class="lg:col-span-8 space-y-3.5" id="faqAccordion">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       10. FINAL CTA & MINIMALIST FOOTER
+  ========================================================== -->
+  <footer class="pt-20 sm:pt-28 pb-8 px-4 sm:px-6 lg:px-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Elevated Rounded CTA Card with Interactive Distorted Node Grid -->
+      <div id="finalCtaCard" class="relative rounded-[24px] bg-[#141417] border border-borderHairline p-8 sm:p-14 lg:p-20 overflow-hidden text-center isolate">
+        
+        <!-- Interactive Distorted Node Grid Canvas -->
+        <canvas id="ctaGridCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full block"></canvas>
+
+        <!-- Soft Edge Vignette -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(17,17,19,0.72)_100%)]"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
+          <!-- Availability Badge -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-bgBase/90 border border-borderHairline font-mono text-[11px] uppercase tracking-wider text-textSecondary mb-8">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sage opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-sage"></span>
+            </span>
+            <span data-i18n="cta.badge">DISPONIBLE PARA NUEVOS PROYECTOS</span>
+          </div>
+
+          <h2 data-i18n="cta.heading" class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight text-textPrimary leading-[1.0] mb-5">
+            ¿Listo para llevar tu marca al siguiente nivel?
+          </h2>
+
+          <p data-i18n="cta.subtitle" class="text-sm sm:text-lg text-textSecondary max-w-xl leading-relaxed mb-9">
+            Contame qué tenés en mente y armamos una propuesta clara y a medida en menos de 24 horas.
+          </p>
+
+          <!-- Dual Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3.5">
+            <button type="button" onclick="openBriefModal()" class="moderneo-btn group cursor-pointer" data-swipe-from="alternate" data-duration="380" data-stagger="24">
+              <span class="moderneo-btn-inner font-medium tracking-wide text-sm px-7 py-3.5">
+                <span data-i18n="cta.primary" class="moderneo-kinetic-label">Iniciar proyecto</span>
+                <span class="inline-block text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+              </span>
+            </button>
+
+            <button type="button" onclick="copyEmailAddress()" id="copyEmailBtn"
+              class="inline-flex items-center gap-2.5 bg-textPrimary hover:bg-white text-bgBase font-semibold font-mono text-xs sm:text-sm px-7 py-4 rounded-full transition-all duration-200 shadow-lg shadow-black/40 cursor-pointer">
+              <span id="copyEmailIcon">⧉</span>
+              <span id="copyEmailLabel">ignaciocreativestudio@gmail.com</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean 3-Column Footer Links -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 py-14 border-b border-borderHairline text-sm">
+        <div>
+          <p data-i18n="footer.navTitle" class="font-mono text-[11px] uppercase tracking-wider text-textMuted mb-4">NAVEGACIÓN</p>
+          <ul class="space-y-2.5 text-textSecondary">
+            <li><a href="#proyectos" data-i18n="footer.navProjects" class="hover:text-textPrimary transition-colors">Proyectos seleccionados</a></li>
+            <li><a href="#servicios" data-i18n="footer.navServices" class="hover:text-textPrimary transition-colors">Servicios</a></li>
+            <li><a href="#sobre-mi" data-i18n="footer.navAbout" class="hover:text-textPrimary transition-colors">Sobre mí</a></li>
+            <li><a href="#proceso" data-i18n="footer.navProcess" class="hover:text-textPrimary transition-colors">Proceso de trabajo</a></li>
+            <li><a href="#faq" data-i18n="footer.navFaq" class="hover:text-textPrimary transition-colors">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p data-i18n="footer.connectTitle" class="font-mono text-[11px] uppercase tracking-wider text-textMuted mb-4">CONECTEMOS</p>
+          <ul class="space-y-2.5 text-textSecondary">
+            <li><a href="https://www.instagram.com/iq.studioweb?lqvp=c2dhYWxkNXM4OHZj&utm_source=qr" target="_blank" rel="noopener noreferrer" class="hover:text-textPrimary transition-colors">Instagram ↗</a></li>
+            <li><span aria-disabled="true" class="select-none cursor-default">LinkedIn</span></li>
+            <li><a href="https://wa.me/5492622683705" target="_blank" rel="noopener noreferrer" data-i18n="footer.whatsapp" class="hover:text-textPrimary transition-colors">WhatsApp Directo ↗</a></li>
+          </ul>
+        </div>
+
+          <div class="sm:text-right flex flex-col justify-between">
+            <div>
+              <p data-i18n="footer.locTitle" class="font-mono text-[11px] uppercase tracking-wider text-textMuted mb-4">UBICACIÓN</p>
+              <p class="text-textPrimary font-medium">Mendoza, Argentina</p>
+              <p data-i18n="footer.locSub" class="text-textSecondary text-xs mt-1">Trabajando con clientes de todo el mundo.</p>
+            </div>
+            <p class="font-mono text-xs text-textMuted mt-6 sm:mt-0">© 2026 IgnacioCreativeStudio</p>
+          </div>
+        </div>
+
+      <!-- Oversized Full Brand Signature -->
+      <div class="pt-10 pb-2 select-none">
+        <div class="flex items-start justify-center gap-2 sm:gap-4 w-full text-[#FF2E2E]">
+          <!-- Custom Chamfered / Octagonal Display Wordmark matching Hero -->
+          <svg viewBox="0 0 880 184" class="w-full max-w-[1160px] h-auto fill-current" aria-label="IGNAZIO">
+            <!-- I -->
+            <rect x="6" y="6" width="46" height="172" rx="3" ry="3" />
+            <!-- G (Octagonal outer + inner counter + spur with 3px rounded vertices) -->
+            <path fill-rule="evenodd" d="M 105 6 H 175 A 3 3 0 0 1 177.12 6.88 L 203.12 32.88 A 3 3 0 0 1 204 35 V 63 A 3 3 0 0 1 201 66 H 161 A 3 3 0 0 1 158 63 V 47 A 3 3 0 0 0 155 44 H 121 A 3 3 0 0 0 118 47 V 137 A 3 3 0 0 0 121 140 H 155 A 3 3 0 0 0 158 137 V 111 A 3 3 0 0 0 155 108 H 139 A 3 3 0 0 1 136 105 V 79 A 3 3 0 0 1 139 76 H 201 A 3 3 0 0 1 204 79 V 149 A 3 3 0 0 1 203.12 151.12 L 177.12 177.12 A 3 3 0 0 1 175 178 H 105 A 3 3 0 0 1 102.88 177.12 L 76.88 151.12 A 3 3 0 0 1 76 149 V 35 A 3 3 0 0 1 76.88 32.88 L 102.88 6.88 A 3 3 0 0 1 105 6 Z" />
+            <!-- N (Chamfered top-right shoulder, vertical legs with 3px rounded vertices) -->
+            <path d="M 231 6 H 327 A 3 3 0 0 1 329.12 6.88 L 355.12 32.88 A 3 3 0 0 1 356 35 V 175 A 3 3 0 0 1 353 178 H 313 A 3 3 0 0 1 310 175 V 47 A 3 3 0 0 0 307 44 H 277 A 3 3 0 0 0 274 47 V 175 A 3 3 0 0 1 271 178 H 231 A 3 3 0 0 1 228 175 V 9 A 3 3 0 0 1 231 6 Z" />
+            <!-- A (Octagonal arch + crossbar with 3px rounded vertices) -->
+            <path fill-rule="evenodd" d="M 409 6 H 479 A 3 3 0 0 1 481.12 6.88 L 507.12 32.88 A 3 3 0 0 1 508 35 V 175 A 3 3 0 0 1 505 178 H 465 A 3 3 0 0 1 462 175 V 117 A 3 3 0 0 0 459 114 H 429 A 3 3 0 0 0 426 117 V 175 A 3 3 0 0 1 423 178 H 383 A 3 3 0 0 1 380 175 V 35 A 3 3 0 0 1 380.88 32.88 L 406.88 6.88 A 3 3 0 0 1 409 6 Z M 429 44 H 459 A 3 3 0 0 1 462 47 V 77 A 3 3 0 0 1 459 80 H 429 A 3 3 0 0 1 426 77 V 47 A 3 3 0 0 1 429 44 Z" />
+            <!-- Z (Chamfered top-right & bottom-left corners matching reference with 3px rounded vertices) -->
+            <path d="M 535 6 H 623 A 3 3 0 0 1 625.12 6.88 L 651.12 32.88 A 3 3 0 0 1 651.55 36.56 L 586.54 135.79 A 2.5 2.5 0 0 0 588.6 140 H 649 A 3 3 0 0 1 652 143 V 175 A 3 3 0 0 1 649 178 H 561 A 3 3 0 0 1 558.88 177.12 L 532.88 151.12 A 3 3 0 0 1 532.45 147.44 L 597.46 48.21 A 2.5 2.5 0 0 0 595.4 44 H 535 A 3 3 0 0 1 532 41 V 9 A 3 3 0 0 1 535 6 Z" />
+            <!-- I -->
+            <rect x="676" y="6" width="46" height="172" rx="3" ry="3" />
+            <!-- O (Full octagonal block O with 3px rounded vertices) -->
+            <path fill-rule="evenodd" d="M 775 6 H 845 A 3 3 0 0 1 847.12 6.88 L 873.12 32.88 A 3 3 0 0 1 874 35 V 149 A 3 3 0 0 1 873.12 151.12 L 847.12 177.12 A 3 3 0 0 1 845 178 H 775 A 3 3 0 0 1 772.88 177.12 L 746.88 151.12 A 3 3 0 0 1 746 149 V 35 A 3 3 0 0 1 746.88 32.88 L 772.88 6.88 A 3 3 0 0 1 775 6 Z M 795 44 H 825 A 3 3 0 0 1 828 47 V 137 A 3 3 0 0 1 825 140 H 795 A 3 3 0 0 1 792 137 V 47 A 3 3 0 0 1 795 44 Z" />
+          </svg>
+          <span class="font-extrabold text-2xl sm:text-4xl lg:text-5xl leading-none mt-1 sm:mt-2">®</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL 1: CASE STUDY DRAWER / PREVIEW MODAL
+  ========================================================== -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl bg-surface border border-borderHairline rounded-[24px] p-6 sm:p-8 shadow-2xl space-y-6 animate-[fadeIn_0.2s_ease-out]">
+      <div class="flex items-center justify-between border-b border-borderHairline pb-4">
+        <span id="modalCaseMeta" class="font-mono text-xs text-textMuted uppercase tracking-wider">01 / CASO DE ESTUDIO</span>
+        <button type="button" onclick="closeCaseStudy()"
+          class="w-9 h-9 rounded-full bg-bgBase border border-borderHairline text-textSecondary hover:text-textPrimary flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div>
+        <h3 id="modalCaseTitle" class="text-2xl sm:text-3xl font-extrabold text-textPrimary tracking-tight">Título del Proyecto</h3>
+        <p id="modalCaseSubtitle" class="text-sm text-textSecondary mt-2 leading-relaxed">Descripción detallada del proyecto.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-bgBase border border-borderHairline rounded-xl p-4">
+          <p data-i18n="modal.challengeLabel" class="font-mono text-[10px] uppercase tracking-wider text-textMuted mb-1.5">EL DESAFÍO</p>
+          <p id="modalCaseChallenge" class="text-xs sm:text-sm text-textSecondary leading-relaxed"></p>
+        </div>
+        <div class="bg-bgBase border border-borderHairline rounded-xl p-4">
+          <p data-i18n="modal.solutionLabel" class="font-mono text-[10px] uppercase tracking-wider text-textMuted mb-1.5">LA SOLUCIÓN</p>
+          <p id="modalCaseSolution" class="text-xs sm:text-sm text-textSecondary leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-4 pt-4 border-t border-borderHairline">
+        <button type="button" onclick="closeCaseStudy(); openBriefModal();"
+          class="inline-flex items-center gap-2 bg-textPrimary text-bgBase font-semibold text-xs px-5 py-2.5 rounded-full hover:bg-white transition-colors cursor-pointer">
+          <span data-i18n="modal.similarCta">Quiero algo similar</span>
+          <span>↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: PROJECT BRIEF / CONTACT INQUIRY MODAL
+  ========================================================== -->
+  <div id="briefModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg bg-surface border border-borderHairline rounded-[24px] p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-borderHairline pb-4 mb-6">
+        <div class="flex items-center gap-2 font-mono text-xs text-textSecondary">
+          <span class="w-2 h-2 rounded-full bg-sage"></span>
+          <span data-i18n="brief.badge">NUEVO PROYECTO</span>
+        </div>
+        <button type="button" onclick="closeBriefModal()"
+          class="w-9 h-9 rounded-full bg-bgBase border border-borderHairline text-textSecondary hover:text-textPrimary flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form id="briefForm" onsubmit="handleBriefSubmit(event)" class="space-y-4">
+        <div>
+          <h3 data-i18n="brief.heading" class="text-2xl font-extrabold text-textPrimary tracking-tight">Contame sobre tu idea</h3>
+          <p data-i18n="brief.subtitle" class="text-xs sm:text-sm text-textSecondary mt-1">Completá estos datos breves y te respondo en menos de 24 hs.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+          <div>
+            <label data-i18n="brief.nameLabel" class="block font-mono text-[11px] text-textMuted uppercase mb-1.5">Tu nombre</label>
+            <input type="text" required data-i18n-placeholder="brief.namePlaceholder" placeholder="Ej. Martín Gómez"
+              class="w-full bg-bgBase border border-borderHairline focus:border-textPrimary rounded-xl px-3.5 py-2.5 text-sm text-textPrimary outline-none transition-colors" />
+          </div>
+          <div>
+            <label data-i18n="brief.contactLabel" class="block font-mono text-[11px] text-textMuted uppercase mb-1.5">Email o WhatsApp</label>
+            <input type="text" required data-i18n-placeholder="brief.contactPlaceholder" placeholder="martin@empresa.com"
+              class="w-full bg-bgBase border border-borderHairline focus:border-textPrimary rounded-xl px-3.5 py-2.5 text-sm text-textPrimary outline-none transition-colors" />
+          </div>
+        </div>
+
+        <div>
+          <label data-i18n="brief.reasonLabel" class="block font-mono text-[11px] text-textMuted uppercase mb-1.5">Motivo</label>
+          <input type="text" name="reason" required data-i18n-placeholder="brief.reasonPlaceholder" placeholder="Ej. Diseño web institucional, rediseño, consulta..."
+            class="w-full bg-bgBase border border-borderHairline focus:border-textPrimary rounded-xl px-3.5 py-2.5 text-sm text-textPrimary outline-none transition-colors" />
+        </div>
+
+        <div>
+          <label data-i18n="brief.summaryLabel" class="block font-mono text-[11px] text-textMuted uppercase mb-1.5">Resumen del proyecto</label>
+          <textarea rows="3" required data-i18n-placeholder="brief.summaryPlaceholder" placeholder="Contame qué hace tu marca, qué objetivos tenés y si ya contás con referencias..."
+            class="w-full bg-bgBase border border-borderHairline focus:border-textPrimary rounded-xl px-3.5 py-2.5 text-sm text-textPrimary outline-none transition-colors resize-none"></textarea>
+        </div>
+
+        <div class="pt-1 space-y-2.5">
+          <button type="submit" data-i18n="brief.submit"
+            class="w-full bg-textPrimary hover:bg-white text-bgBase font-semibold text-sm py-3.5 rounded-full transition-colors cursor-pointer">
+            Enviar consulta ↗
+          </button>
+
+          <a href="https://wa.me/5492622683705" target="_blank" rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2.5 bg-bgBase hover:bg-surfaceHover border border-borderHairline hover:border-sage/50 text-textPrimary font-semibold text-sm py-3.5 rounded-full transition-colors">
+            <span data-i18n="brief.whatsappCta">O escribime directo por WhatsApp</span>
+            <svg viewBox="0 0 24 24" class="w-4 h-4 fill-sage shrink-0" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.88-9.88 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+            </svg>
+          </a>
+        </div>
+      </form>
+
+      <!-- Confirmation Message -->
+      <div id="briefSuccess" class="hidden py-8 text-center space-y-4">
+        <div class="w-12 h-12 rounded-full bg-sage/15 border border-sage/40 text-sage flex items-center justify-center mx-auto text-xl">
+          ✓
+        </div>
+        <h4 data-i18n="brief.successTitle" class="text-xl font-bold text-textPrimary">¡Mensaje recibido!</h4>
+        <p data-i18n="brief.successDesc" class="text-sm text-textSecondary max-w-xs mx-auto">
+          Gracias por escribir. Ya estoy revisando tu consulta y te contacto hoy mismo.
+        </p>
+        <button type="button" onclick="closeBriefModal()" data-i18n="brief.successBtn"
+          class="mt-2 bg-bgBase border border-borderHairline text-textPrimary text-xs font-mono uppercase px-5 py-2.5 rounded-full hover:bg-surfaceHover cursor-pointer">
+          Volver al portafolio
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PAGE VIEW: ALL PROJECTS FULL ARCHIVE PAGE
+  ========================================================== -->
+  <main id="allProjectsPage" class="hidden min-h-screen bg-bgBase relative z-20 overflow-hidden">
+    <!-- Top Section: Projects Grid with Hero Atmosphere -->
+    <div id="archiveHeroTopSection" class="relative bg-arch-grid pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-10 overflow-hidden">
+      <!-- Interactive Architectural Grid Canvas (Matching Hero) -->
+      <canvas id="archiveHeroGridCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full z-0"></canvas>
+
+      <!-- Monochrome Silk / Organic Wave Background Atmosphere (Matching Hero) -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+        <svg class="animate-silk w-[140%] h-[140%] -left-[20%] -top-[10%] opacity-45" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="archiveSilkGlow1" cx="50%" cy="35%" r="55%">
+              <stop offset="0%" stop-color="#3F3F46" stop-opacity="0.45" />
+              <stop offset="60%" stop-color="#27272A" stop-opacity="0.15" />
+              <stop offset="100%" stop-color="#111113" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="archiveSilkWaveStroke" x1="0" y1="0" x2="1440" y2="900" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.02" />
+              <stop offset="50%" stop-color="#A1A1AA" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="760" cy="360" rx="640" ry="340" fill="url(#archiveSilkGlow1)" />
+          <path d="M-120 560C180 390 420 690 760 470C1100 250 1280 510 1580 340" stroke="url(#archiveSilkWaveStroke)" stroke-width="95" stroke-linecap="round" />
+          <path d="M-100 660C240 480 480 770 830 530C1180 290 1320 580 1600 420" stroke="url(#archiveSilkWaveStroke)" stroke-width="40" stroke-linecap="round" />
+          <path d="M-80 320C280 180 540 440 890 250C1240 60 1360 310 1620 190" stroke="url(#archiveSilkWaveStroke)" stroke-width="65" stroke-linecap="round" />
+        </svg>
+        <div class="absolute inset-0 bg-gradient-to-b from-bgBase/40 via-transparent to-bgBase"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto">
+        
+        <!-- Top Return Bar & Kicker -->
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-borderHairline pb-6 mb-12 sm:mb-16">
+          <button type="button" onclick="closeAllProjectsPage()"
+            class="group inline-flex items-center gap-2.5 bg-surface hover:bg-surfaceHover border border-borderHairline rounded-full px-4 py-2 font-mono text-xs uppercase tracking-wider text-textPrimary transition-colors cursor-pointer">
+            <span class="transition-transform duration-200 group-hover:-translate-x-1">←</span>
+            <span data-i18n="archive.backHome">Volver al inicio</span>
+          </button>
+
+          <span data-i18n="archive.kicker" class="font-mono text-xs uppercase tracking-widest text-textMuted">
+            01 / ARCHIVO COMPLETO (2025 — 2026)
+          </span>
+        </div>
+
+        <!-- Page Header & Interactive Category Filters -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+          <div>
+            <h1 data-i18n="archive.heading" class="font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold uppercase tracking-tight text-textPrimary leading-[0.95]">
+              Todos los proyectos.
+            </h1>
+            <p data-i18n="archive.subtitle" class="mt-4 text-sm sm:text-base text-textSecondary max-w-xl leading-relaxed">
+              Explorá el archivo completo de sitios web, sistemas de identidad visual y experiencias e-commerce desarrolladas para marcas y profesionales.
+            </p>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="archiveFilters" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <!-- Full Projects Grid -->
+        <div id="archiveProjectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Kinetic Marquee Ribbon (Archive Projects -> FAQ) -->
+    <div aria-hidden="true" class="archive-marquee-ribbon marquee-ribbon relative z-10 bg-surface border-t border-borderHairline py-[21px] sm:py-[25px] overflow-hidden select-none">
+      <div id="archiveKineticRibbonTrack" class="marquee-ribbon-track items-center">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+
+    <!-- FAQ Section inside Archive Page (Full-Bleed Width, Between Projects Grid & CTA) -->
+    <section aria-label="Preguntas frecuentes" class="relative z-10 w-full py-28 sm:py-36 px-4 sm:px-6 lg:px-10 bg-[#E8433A] text-[#111113] border-y border-black/15">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
+        
+        <!-- Left Sticky Column (4 cols) -->
+        <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
+          <span data-i18n="archive.faqKicker" class="font-mono text-xs uppercase tracking-widest text-[#111113]/70 block">
+            PREGUNTAS FRECUENTES
+          </span>
+          <h2 data-i18n="faq.heading" class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#111113] leading-[1.04]">
+            PREGUNTAS Y RESPUESTAS
+          </h2>
+          <p data-i18n="faq.subtitle" class="text-sm sm:text-base text-white/95 leading-relaxed">
+            Todo lo que necesitás saber sobre tiempos, metodología y entregables antes de iniciar tu proyecto.
+          </p>
+          <div class="pt-2">
+            <a href="https://wa.me/5492622683705" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#111113] hover:text-white border-b border-[#111113]/40 hover:border-white pb-1 transition-colors cursor-pointer">
+              <span data-i18n="faq.cta">¿Tenés otra duda? Escribime por WhatsApp</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column (8 cols): 5 Numbered Accordion Items -->
+        <div class="lg:col-span-8 space-y-3.5" id="archiveFaqAccordion">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Clean Solid Background Zone (#111113, No Grid, Matching Main Page CTA & Footer) -->
+    <div class="relative z-10 bg-bgBase pt-20 sm:pt-28 pb-8 px-4 sm:px-6 lg:px-10">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Bottom Call to Action Banner inside Archive Page (Matching Main CTA) -->
+        <div id="archiveCtaCard" class="relative rounded-[24px] bg-[#141417] border border-borderHairline p-8 sm:p-14 lg:p-20 overflow-hidden text-center isolate">
+          <!-- Interactive Distorted Node Grid Canvas -->
+          <canvas id="archiveCtaGridCanvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full block"></canvas>
+
+          <!-- Soft Edge Vignette -->
+          <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(17,17,19,0.72)_100%)]"></div>
+
+          <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
+            <!-- Availability Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-bgBase/90 border border-borderHairline font-mono text-[11px] uppercase tracking-wider text-textSecondary mb-8">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sage opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-sage"></span>
+              </span>
+              <span data-i18n="cta.badge">DISPONIBLE PARA NUEVOS PROYECTOS</span>
+            </div>
+
+            <h2 data-i18n="cta.heading" class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight text-textPrimary leading-[1.0] mb-5">
+              ¿Listo para llevar tu marca al siguiente nivel?
+            </h2>
+
+            <p data-i18n="cta.subtitle" class="text-sm sm:text-lg text-textSecondary max-w-xl leading-relaxed mb-9">
+              Contame qué tenés en mente y armamos una propuesta clara y a medida en menos de 24 horas.
+            </p>
+
+            <!-- Dual Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3.5">
+              <button type="button" onclick="openBriefModal()" class="moderneo-btn group cursor-pointer" data-swipe-from="alternate" data-duration="380" data-stagger="24">
+                <span class="moderneo-btn-inner font-medium tracking-wide text-sm px-7 py-3.5">
+                  <span data-i18n="cta.primary" class="moderneo-kinetic-label">Iniciar proyecto</span>
+                  <span class="inline-block text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                </span>
+              </button>
+
+              <button type="button" onclick="copyEmailAddress('archiveCopyEmailBtn', 'archiveCopyEmailIcon', 'archiveCopyEmailLabel')" id="archiveCopyEmailBtn"
+                class="inline-flex items-center gap-2.5 bg-textPrimary hover:bg-white text-bgBase font-semibold font-mono text-xs sm:text-sm px-7 py-4 rounded-full transition-all duration-200 shadow-lg shadow-black/40 cursor-pointer">
+                <span id="archiveCopyEmailIcon">⧉</span>
+                <span id="archiveCopyEmailLabel">ignaciocreativestudio@gmail.com</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean 3-Column Footer Links (Matching Main Page) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 py-14 border-b border-borderHairline text-sm">
+          <div>
+            <p data-i18n="footer.navTitle" class="font-mono text-[11px] uppercase tracking-wider text-textMuted mb-4">NAVEGACIÓN</p>
+            <ul class="space-y-2.5 text-textSecondary">
+              <li><a href="#proyectos" onclick="closeAllProjectsPage('#proyectos'); return false;" data-i18n="footer.navProjects" class="hover:text-textPrimary transition-colors">Proyectos seleccionados</a></li>
+              <li><a href="#servicios" onclick="closeAllProjectsPage('#servicios'); return false;" data-i18n="footer.navServices" class="hover:text-textPrimary transition-colors">Servicios</a></li>
+              <li><a href="#sobre-mi" onclick="closeAllProjectsPage('#sobre-mi'); return false;" data-i18n="footer.navAbout" class="hover:text-textPrimary transition-colors">Sobre mí</a></li>
+              <li><a href="#proceso" onclick="closeAllProjectsPage('#proceso'); return false;" data-i18n="footer.navProcess" class="hover:text-textPrimary transition-colors">Proceso de trabajo</a></li>
+              <li><a href="#faq" onclick="closeAllProjectsPage('#faq'); return false;" data-i18n="footer.navFaq" class="hover:text-textPrimary transition-colors">Preguntas frecuentes</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p data-i18n="footer.connectTitle" class="font-mono text-[11px] uppercase tracking-wider text-textMuted mb-4">CONECTEMOS</p>
+            <ul class="space-y-2.5 text-textSecondary">
+              <li><a href="https://www.instagram.com/iq.studioweb?lqvp=c2dhYWxkNXM4OHZj&utm_source=qr" target="_blank" rel="noopener noreferrer" class="hover:text-textPrimary transition-colors">Instagram ↗</a></li>
+              <li><span aria-disabled="true" class="select-none cursor-default">LinkedIn</span></li>
+              <li><a href="https://wa.me/5492622683705" target="_blank" rel="noopener noreferrer" data-i18n="footer.whatsapp" class="hover:text-textPrimary transition-colors">WhatsApp Directo ↗</a></li>
+            </ul>
+          </div>
+
+          <div class="sm:text-right flex flex-col justify-between">
+            <div>
+              <p data-i18n="footer.locTitle" class="font-mono text-[11px] uppercase tracking-wider text-textMuted mb-4">UBICACIÓN</p>
+              <p class="text-textPrimary font-medium">Mendoza, Argentina</p>
+              <p data-i18n="footer.locSub" class="text-textSecondary text-xs mt-1">Trabajando con clientes de todo el mundo.</p>
+            </div>
+            <p class="font-mono text-xs text-textMuted mt-6 sm:mt-0">© 2026 IgnacioCreativeStudio</p>
+          </div>
+        </div>
+
+        <!-- Oversized Full Brand Signature -->
+        <div class="pt-10 pb-2 select-none">
+          <div class="flex items-start justify-center gap-2 sm:gap-4 w-full text-[#FF2E2E]">
+            <svg viewBox="0 0 880 184" class="w-full max-w-[1160px] h-auto fill-current" aria-label="IGNAZIO">
+              <rect x="6" y="6" width="46" height="172" rx="3" ry="3" />
+              <path fill-rule="evenodd" d="M 105 6 H 175 A 3 3 0 0 1 177.12 6.88 L 203.12 32.88 A 3 3 0 0 1 204 35 V 63 A 3 3 0 0 1 201 66 H 161 A 3 3 0 0 1 158 63 V 47 A 3 3 0 0 0 155 44 H 121 A 3 3 0 0 0 118 47 V 137 A 3 3 0 0 0 121 140 H 155 A 3 3 0 0 0 158 137 V 111 A 3 3 0 0 0 155 108 H 139 A 3 3 0 0 1 136 105 V 79 A 3 3 0 0 1 139 76 H 201 A 3 3 0 0 1 204 79 V 149 A 3 3 0 0 1 203.12 151.12 L 177.12 177.12 A 3 3 0 0 1 175 178 H 105 A 3 3 0 0 1 102.88 177.12 L 76.88 151.12 A 3 3 0 0 1 76 149 V 35 A 3 3 0 0 1 76.88 32.88 L 102.88 6.88 A 3 3 0 0 1 105 6 Z" />
+              <path d="M 231 6 H 327 A 3 3 0 0 1 329.12 6.88 L 355.12 32.88 A 3 3 0 0 1 356 35 V 175 A 3 3 0 0 1 353 178 H 313 A 3 3 0 0 1 310 175 V 47 A 3 3 0 0 0 307 44 H 277 A 3 3 0 0 0 274 47 V 175 A 3 3 0 0 1 271 178 H 231 A 3 3 0 0 1 228 175 V 9 A 3 3 0 0 1 231 6 Z" />
+              <path fill-rule="evenodd" d="M 409 6 H 479 A 3 3 0 0 1 481.12 6.88 L 507.12 32.88 A 3 3 0 0 1 508 35 V 175 A 3 3 0 0 1 505 178 H 465 A 3 3 0 0 1 462 175 V 117 A 3 3 0 0 0 459 114 H 429 A 3 3 0 0 0 426 117 V 175 A 3 3 0 0 1 423 178 H 383 A 3 3 0 0 1 380 175 V 35 A 3 3 0 0 1 380.88 32.88 L 406.88 6.88 A 3 3 0 0 1 409 6 Z M 429 44 H 459 A 3 3 0 0 1 462 47 V 77 A 3 3 0 0 1 459 80 H 429 A 3 3 0 0 1 426 77 V 47 A 3 3 0 0 1 429 44 Z" />
+              <path d="M 535 6 H 623 A 3 3 0 0 1 625.12 6.88 L 651.12 32.88 A 3 3 0 0 1 651.55 36.56 L 586.54 135.79 A 2.5 2.5 0 0 0 588.6 140 H 649 A 3 3 0 0 1 652 143 V 175 A 3 3 0 0 1 649 178 H 561 A 3 3 0 0 1 558.88 177.12 L 532.88 151.12 A 3 3 0 0 1 532.45 147.44 L 597.46 48.21 A 2.5 2.5 0 0 0 595.4 44 H 535 A 3 3 0 0 1 532 41 V 9 A 3 3 0 0 1 535 6 Z" />
+              <rect x="676" y="6" width="46" height="172" rx="3" ry="3" />
+              <path fill-rule="evenodd" d="M 775 6 H 845 A 3 3 0 0 1 847.12 6.88 L 873.12 32.88 A 3 3 0 0 1 874 35 V 149 A 3 3 0 0 1 873.12 151.12 L 847.12 177.12 A 3 3 0 0 1 845 178 H 775 A 3 3 0 0 1 772.88 177.12 L 746.88 151.12 A 3 3 0 0 1 746 149 V 35 A 3 3 0 0 1 746.88 32.88 L 772.88 6.88 A 3 3 0 0 1 775 6 Z M 795 44 H 825 A 3 3 0 0 1 828 47 V 137 A 3 3 0 0 1 825 140 H 795 A 3 3 0 0 1 792 137 V 47 A 3 3 0 0 1 795 44 Z" />
+            </svg>
+            <span class="font-extrabold text-2xl sm:text-4xl lg:text-5xl leading-none mt-1 sm:mt-2">®</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Hidden textarea fallback for clipboard copy -->
+  <textarea id="clipboardFallback" class="sr-only" aria-hidden="true">ignaciocreativestudio@gmail.com</textarea>
+
+  <script>
+    // =========================================================
+    // BILINGUAL DICTIONARY (ES / EN)
+    // =========================================================
+    let currentLang = 'es';
+    let currentArchiveFilter = 'ALL';
+
+    const I18N = {
+      es: {
+        'nav.projects': 'Proyectos',
+        'nav.services': 'Servicios',
+        'nav.about': 'Sobre mí',
+        'nav.process': 'Proceso',
+        'nav.faq': 'FAQ',
+        'nav.cta': 'Iniciar proyecto',
+        'hero.metaLeft': 'ESTUDIO DIGITAL & BRANDING — MENDOZA, AR',
+        'hero.availabilityNote': 'RESPUESTA EN MENOS DE 24 HS - CUPOS ABIERTOS',
+        'hero.subtitleRich': 'Desarrollo <strong class="font-semibold text-textPrimary">soluciones digitales a medida</strong> para ayudar a marcas y negocios a <strong class="font-semibold text-textPrimary">destacar y crecer</strong> en el entorno digital.',
+        'hero.ctaSecondary': 'Ver nuestro trabajo',
+        'hero.ctaPrimary': 'Empezá tu proyecto',
+        'projects.kicker': '01 / PROYECTOS SELECCIONADOS',
+        'projects.heading': 'Trabajos recientes.',
+        'projects.subtitle': 'Cada proyecto es una oportunidad para crear algo diferente. Acá podés conocer algunos de los trabajos en los que fui dando forma a nuevas ideas.',
+        'projects.viewAll': 'Ver todos',
+        'projects.p1Title': 'Ucodent Clínica',
+        'projects.p1Desc': 'Diseño y desarrollo del sitio web para presentar sus servicios con claridad, generar confianza, fortalecer su presencia digital y mejorar la conversión.',
+        'projects.p1Metric': '+48% Conversión',
+        'projects.p2Title': 'Paranoid Music Shop',
+        'projects.p2Desc': 'Dirección de arte, identidad digital y tienda online con estética vintage para marca independiente de música e indumentaria.',
+        'projects.p3Title': 'Servicios & Consultorías',
+        'projects.p3Desc': 'Sitio web editorial para chef consultor que presenta sus servicios gastronómicos, portafolio de platos y proyectos, y trayectoria profesional en una experiencia sobria y persuasiva.',
+        'projects.p3Metric': 'Web + Servicios',
+        'projects.viewCase': 'Ver caso de estudio',
+        'services.kicker': '02 / SERVICIOS',
+        'services.heading': '¿CÓMO PODEMOS DARLE FORMA A TU PROYECTO?',
+        'services.cta': 'Consultar',
+        'stats.s1Label': 'DISEÑO A MEDIDA',
+        'stats.s2Unit': 'SEM',
+        'stats.s2Label': 'ENTREGA ÁGIL',
+        'stats.s3Label': 'CLIENTES SATISFECHOS',
+        'stats.s4Mid': 'a',
+        'stats.s4Label': 'TRATO DIRECTO',
+        'testimonials.kicker': '03 / TESTIMONIOS',
+        'testimonials.heading': 'LO QUE DICE LA GENTE',
+        'about.kicker': '04 / SOBRE MÍ',
+        'about.roleTop': 'DISEÑADOR & FUNDADOR',
+        'about.badge': 'Nacho — Director Creativo',
+        'about.heading': 'Hola, soy Ignacio Quiroga, diseñador web. <span class="text-textSecondary">Transformo ideas en soluciones digitales para marcas que buscan crecer.</span>',
+        'about.p1': 'Mi camino en el mundo digital comenzó en 2023, a partir de una oportunidad laboral que despertó mi interés por el diseño y la tecnología.',
+        'about.p2': 'Hoy, mi trabajo consiste en ayudar a personas, profesionales y negocios a llevar sus ideas al mundo digital, transformándolas en soluciones que combinan estética, funcionalidad y estrategia.',
+        'about.p3': 'Creo que un buen trabajo web no tiene que ser solamente atractivo. Tiene que tener un propósito, resolver necesidades reales, comunicar el valor de una marca y convertirse en una herramienta que ayude a impulsar un negocio.',
+        'about.p4': 'Trabajo de manera independiente y mantengo un trato directo con cada persona que confía en mí. Desde las primeras ideas hasta el resultado final, con un proceso claro, personalizado y enfocado en conseguir resultados.',
+        'process.kicker': '05 / PROCESO DE TRABAJO',
+        'process.heading': 'Cuatro etapas para dar forma a cada proyecto.',
+        'process.subtitle': 'Organizo cada proyecto en cuatro etapas bien definidas para trabajar con organización, mantener una comunicación fluida y conseguir resultados sin complicaciones.',
+        'process.p1Title': 'Descubrimiento & Estrategia',
+        'process.p1Desc': 'Analizamos tu marca, audiencia y objetivos en una sesión inicial para definir arquitectura, referencias y alcance exacto.',
+        'process.p2Title': 'Diseño & Experiencia',
+        'process.p2Desc': 'Damos forma a la idea y la convertimos en una experiencia visual. Definimos la estructura y la identidad digital, cuidando cada detalle para que el diseño y la funcionalidad trabajen en conjunto, creando una web intuitiva, atractiva y coherente con tu negocio.',
+        'process.p3Title': 'Desarrollo Web',
+        'process.p3Desc': 'Convertimos el diseño en una solución digital sólida y funcional. Construimos cada sección, integramos las funcionalidades necesarias y optimizamos el rendimiento para lograr una web eficiente, intuitiva y preparada para crecer.',
+        'process.p4Title': 'Lanzamiento & Entrega',
+        'process.p4Desc': 'Conectamos tu dominio, realizamos pruebas finales y te entrego el control total junto con una guía breve para editar contenidos.',
+        'faq.kicker': '06 / PREGUNTAS FRECUENTES',
+        'faq.heading': 'PREGUNTAS Y RESPUESTAS',
+        'faq.subtitle': 'Todo lo que necesitás saber sobre tiempos, metodología y entregables antes de iniciar tu proyecto.',
+        'faq.cta': '¿Tenés otra duda? Escribime por WhatsApp',
+        'cta.badge': 'DISPONIBLE PARA NUEVOS PROYECTOS',
+        'cta.heading': '¿Listo para llevar tu marca al siguiente nivel?',
+        'cta.subtitle': 'Contame qué tenés en mente y armamos una propuesta clara y a medida en menos de 24 horas.',
+        'cta.primary': 'Iniciar proyecto',
+        'footer.navTitle': 'NAVEGACIÓN',
+        'footer.navProjects': 'Proyectos seleccionados',
+        'footer.navServices': 'Servicios',
+        'footer.navAbout': 'Sobre mí',
+        'footer.navProcess': 'Proceso de trabajo',
+        'footer.navFaq': 'Preguntas frecuentes',
+        'footer.connectTitle': 'CONECTEMOS',
+        'footer.whatsapp': 'WhatsApp Directo ↗',
+        'footer.locTitle': 'UBICACIÓN',
+        'footer.locSub': 'Trabajando con clientes de todo el mundo.',
+        'modal.challengeLabel': 'EL DESAFÍO',
+        'modal.solutionLabel': 'LA SOLUCIÓN',
+        'modal.similarCta': 'Quiero algo similar',
+        'brief.badge': 'NUEVO PROYECTO',
+        'brief.heading': 'Contame sobre tu idea',
+        'brief.subtitle': 'Completá estos datos breves y te respondo en menos de 24 hs.',
+        'brief.nameLabel': 'Tu nombre',
+        'brief.namePlaceholder': 'Ej. Martín Gómez',
+        'brief.contactLabel': 'Email o WhatsApp',
+        'brief.contactPlaceholder': 'martin@empresa.com',
+        'brief.reasonLabel': 'Motivo',
+        'brief.reasonPlaceholder': 'Ej. Diseño web institucional, rediseño, consulta...',
+        'brief.summaryLabel': 'Resumen del proyecto',
+        'brief.summaryPlaceholder': 'Contame qué hace tu marca, qué objetivos tenés y si ya contás con referencias...',
+        'brief.submit': 'Enviar consulta ↗',
+        'brief.whatsappCta': 'O escribime directo por WhatsApp',
+        'brief.successTitle': '¡Mensaje recibido!',
+        'brief.successDesc': 'Gracias por escribir. Ya estoy revisando tu consulta y te contacto hoy mismo.',
+        'brief.successBtn': 'Volver al portafolio',
+        'archive.backHome': 'Volver al inicio',
+        'archive.kicker': '01 / ARCHIVO COMPLETO (2025 — 2026)',
+        'archive.heading': 'Todos los proyectos.',
+        'archive.subtitle': 'Explorá el archivo completo de sitios web, sistemas de identidad visual y experiencias e-commerce desarrolladas para marcas y profesionales.',
+        'archive.faqKicker': 'PREGUNTAS FRECUENTES'
+      },
+      en: {
+        'nav.projects': 'Projects',
+        'nav.services': 'Services',
+        'nav.about': 'About',
+        'nav.process': 'Process',
+        'nav.faq': 'FAQ',
+        'nav.cta': 'Start a project',
+        'hero.metaLeft': 'DIGITAL & BRANDING STUDIO — MENDOZA, AR',
+        'hero.availabilityNote': 'REPLY IN UNDER 24H - SLOTS OPEN',
+        'hero.subtitleRich': 'I build <strong class="font-semibold text-textPrimary">custom digital solutions</strong> to help brands and businesses <strong class="font-semibold text-textPrimary">stand out and grow</strong> online.',
+        'hero.ctaSecondary': 'View our work',
+        'hero.ctaPrimary': 'Start your project',
+        'projects.kicker': '01 / SELECTED WORK',
+        'projects.heading': 'Recent projects.',
+        'projects.subtitle': 'Every project is an opportunity to create something different. Here you can explore some of the work where I brought new ideas to life.',
+        'projects.viewAll': 'View all',
+        'projects.p1Title': 'Ucodent Clinic',
+        'projects.p1Desc': 'Website design and development to clearly showcase their services, build trust, strengthen their digital presence, and improve conversion.',
+        'projects.p1Metric': '+48% Conversion',
+        'projects.p2Title': 'Paranoid Music Shop',
+        'projects.p2Desc': 'Art direction, digital identity, and e-commerce storefront with a vintage aesthetic for an independent music & apparel label.',
+        'projects.p3Title': 'Services & Consulting',
+        'projects.p3Desc': 'Editorial website for a culinary consultant showcasing gastronomic services, signature dishes portfolio, and career milestones.',
+        'projects.p3Metric': 'Web + Services',
+        'projects.viewCase': 'View case study',
+        'services.kicker': '02 / SERVICES',
+        'services.heading': 'HOW CAN WE SHAPE YOUR PROJECT?',
+        'services.cta': 'Inquire',
+        'stats.s1Label': 'CUSTOM DESIGN',
+        'stats.s2Unit': 'WKS',
+        'stats.s2Label': 'AGILE DELIVERY',
+        'stats.s3Label': 'SATISFIED CLIENTS',
+        'stats.s4Mid': 'on',
+        'stats.s4Label': 'DIRECT COLLAB',
+        'testimonials.kicker': '03 / TESTIMONIALS',
+        'testimonials.heading': 'What our clients say.',
+        'about.kicker': '04 / ABOUT ME',
+        'about.roleTop': 'DESIGNER & FOUNDER',
+        'about.badge': 'Nacho — Creative Director',
+        'about.heading': 'Hi, I’m Ignacio Quiroga, web designer. <span class="text-textSecondary">I turn ideas into digital solutions for brands looking to grow.</span>',
+        'about.p1': 'My journey in the digital world began in 2023, sparked by a work opportunity that awakened my passion for design and technology.',
+        'about.p2': 'Today, my work focuses on helping individuals, professionals, and businesses bring their ideas online—transforming them into solutions that blend aesthetics, functionality, and strategy.',
+        'about.p3': 'I believe great web design shouldn’t just look good. It must serve a clear purpose, solve real needs, communicate a brand’s true value, and become a tool that drives business growth.',
+        'about.p4': 'I work independently and maintain direct communication with every person who trusts me—from early concepts to the final launch, through a clear, tailored, results-driven process.',
+        'process.kicker': '05 / WORK PROCESS',
+        'process.heading': 'Four stages to shape every project.',
+        'process.subtitle': 'I structure each project into four well-defined phases to stay organized, maintain smooth communication, and deliver results without friction.',
+        'process.p1Title': 'Discovery & Strategy',
+        'process.p1Desc': 'We analyze your brand, audience, and goals in a kickoff session to define architecture, references, and exact scope.',
+        'process.p2Title': 'Design & Experience',
+        'process.p2Desc': 'We shape the idea into a visual experience, defining structure and digital identity so aesthetics and usability work seamlessly together.',
+        'process.p3Title': 'Web Development',
+        'process.p3Desc': 'We turn design into a solid, fast, functional digital product with every integration and performance optimization in place.',
+        'process.p4Title': 'Launch & Handover',
+        'process.p4Desc': 'We connect your domain, run final QA checks, and hand over full ownership along with a concise guide to manage your content.',
+        'faq.kicker': '06 / FREQUENTLY ASKED QUESTIONS',
+        'faq.heading': 'QUESTIONS & ANSWERS',
+        'faq.subtitle': 'Everything you need to know about timelines, workflow, and deliverables before starting your project.',
+        'faq.cta': 'Have another question? Message me on WhatsApp',
+        'cta.badge': 'AVAILABLE FOR NEW PROJECTS',
+        'cta.heading': 'Ready to take your brand to the next level?',
+        'cta.subtitle': 'Tell me what you have in mind and I will prepare a clear, tailored proposal in under 24 hours.',
+        'cta.primary': 'Start a project',
+        'footer.navTitle': 'NAVIGATION',
+        'footer.navProjects': 'Selected projects',
+        'footer.navServices': 'Services',
+        'footer.navAbout': 'About me',
+        'footer.navProcess': 'Work process',
+        'footer.navFaq': 'FAQ',
+        'footer.connectTitle': 'CONNECT',
+        'footer.whatsapp': 'Direct WhatsApp ↗',
+        'footer.locTitle': 'LOCATION',
+        'footer.locSub': 'Working with clients worldwide.',
+        'modal.challengeLabel': 'THE CHALLENGE',
+        'modal.solutionLabel': 'THE SOLUTION',
+        'modal.similarCta': 'I want something similar',
+        'brief.badge': 'NEW PROJECT',
+        'brief.heading': 'Tell me about your idea',
+        'brief.subtitle': 'Fill in these quick details and I will get back to you within 24 hours.',
+        'brief.nameLabel': 'Your name',
+        'brief.namePlaceholder': 'e.g. Martin Gomez',
+        'brief.contactLabel': 'Email or WhatsApp',
+        'brief.contactPlaceholder': 'martin@company.com',
+        'brief.reasonLabel': 'Reason',
+        'brief.reasonPlaceholder': 'e.g. Website design, redesign, inquiry...',
+        'brief.summaryLabel': 'Project summary',
+        'brief.summaryPlaceholder': 'Tell me about your brand, your goals, and any references you already have...',
+        'brief.submit': 'Send inquiry ↗',
+        'brief.whatsappCta': 'Or message me directly on WhatsApp',
+        'brief.successTitle': 'Message received!',
+        'brief.successDesc': 'Thanks for reaching out. I am reviewing your brief and will reply today.',
+        'brief.successBtn': 'Back to portfolio',
+        'archive.backHome': 'Back to home',
+        'archive.kicker': '01 / COMPLETE ARCHIVE (2025 — 2026)',
+        'archive.heading': 'All projects.',
+        'archive.subtitle': 'Explore the complete archive of websites, visual identity systems, and e-commerce experiences built for brands and professionals.',
+        'archive.faqKicker': 'FREQUENTLY ASKED QUESTIONS'
+      }
+    };
+
+    // =========================================================
+    // PROJECTS ARCHIVE & CASE STUDIES DATA
+    // =========================================================
+    const ALL_PROJECTS_ARCHIVE = [
+      {
+        id: 0,
+        number: '01',
+        year: '2026',
+        filter: 'WEB',
+        tagEs: 'WEB CORPORATIVA',
+        tagEn: 'CORPORATE WEB',
+        titleEs: 'Ucodent Clínica',
+        titleEn: 'Ucodent Clinic',
+        descEs: 'Diseño y desarrollo del sitio web para presentar sus servicios con claridad, generar confianza, fortalecer su presencia digital y mejorar la conversión.',
+        descEn: 'Website design and development to clearly showcase their services, build trust, strengthen their digital presence, and improve conversion.',
+        challengeEs: 'El sitio anterior tenía una navegación confusa en celulares y obligaba a los pacientes a llamar por teléfono para consultar especialidades.',
+        challengeEn: 'The previous site had confusing mobile navigation and forced patients to call by phone just to check specialties.',
+        solutionEs: 'Diseñamos una arquitectura limpia con acceso directo a especialidades, sedes y reserva rápida de turnos en menos de 3 clics.',
+        solutionEn: 'We built a clean architecture with instant access to specialties, clinics, and rapid appointment booking in under 3 clicks.',
+        deliverablesEs: ['UX/UI Design', 'Desarrollo Framer', 'SEO Local', '+48% Conversión'],
+        deliverablesEn: ['UX/UI Design', 'Framer Build', 'Local SEO', '+48% Conversion'],
+        accent: 'from-sky-500/25 via-zinc-900 to-zinc-950',
+        domain: 'ucodent.com.ar'
+      },
+      {
+        id: 1,
+        number: '02',
+        year: '2026',
+        filter: 'ECOMMERCE',
+        tagEs: 'E-COMMERCE • ART DIRECTION',
+        tagEn: 'E-COMMERCE • ART DIRECTION',
+        titleEs: 'Paranoid Music Shop',
+        titleEn: 'Paranoid Music Shop',
+        descEs: 'Dirección de arte, identidad digital y tienda online con estética vintage para marca independiente de música e indumentaria.',
+        descEn: 'Art direction, digital identity, and e-commerce storefront with a vintage aesthetic for an independent music & apparel label.',
+        challengeEs: 'Ordenar un catálogo variado de vinilos, música e indumentaria dentro de una misma tienda online sin perder coherencia estética ni complicar el proceso de compra.',
+        challengeEn: 'Organize a diverse catalog of vinyls, music, and apparel within a single online store without losing aesthetic coherence or complicating checkout.',
+        solutionEs: 'Creamos una tienda editorial de alto contraste con fichas de producto inmersivas, vista rápida y checkout optimizado para lanzamientos.',
+        solutionEn: 'We crafted a high-contrast editorial storefront with immersive product cards, quick views, and drop-ready checkout.',
+        deliverablesEs: ['Dirección de Arte', 'Tienda Online', 'Identidad Visual', 'UI/UX'],
+        deliverablesEn: ['Art Direction', 'E-Commerce', 'Visual Identity', 'UI/UX'],
+        accent: 'from-amber-500/25 via-stone-900 to-zinc-950',
+        domain: 'paranoidstore.ar'
+      },
+      {
+        id: 2,
+        number: '03',
+        year: '2026',
+        filter: 'WEB',
+        tagEs: 'WEB SERVICIOS • CONSULTORÍA',
+        tagEn: 'SERVICES WEB • CONSULTING',
+        titleEs: 'Servicios & Consultorías',
+        titleEn: 'Services & Consulting',
+        descEs: 'Sitio web editorial para chef consultor que presenta sus servicios gastronómicos, portafolio de platos y proyectos, y trayectoria profesional.',
+        descEn: 'Editorial website for a culinary consultant showcasing gastronomic services, signature dishes portfolio, and career milestones.',
+        challengeEs: 'Unificar en un solo espacio la propuesta de consultoría para restaurantes junto con un portafolio visual que muestre sus experiencias privadas.',
+        challengeEn: 'Unify restaurant consulting services alongside a visual portfolio showcasing private dining experiences in a single space.',
+        solutionEs: 'Desarrollamos una web sobria de ritmo editorial con bloques claros de servicios, galería de proyectos y agenda directa de consultoría.',
+        solutionEn: 'We created an understated editorial website with clear service modules, project gallery, and direct consulting booking.',
+        deliverablesEs: ['Diseño Editorial', 'Portfolio Web', 'Copywriting UX', 'Responsive'],
+        deliverablesEn: ['Editorial Design', 'Web Portfolio', 'UX Copywriting', 'Responsive'],
+        accent: 'from-amber-300/20 via-neutral-900 to-zinc-950',
+        domain: 'atelierculinario.com'
+      },
+      {
+        id: 3,
+        number: '04',
+        year: '2026',
+        filter: 'BRANDING',
+        tagEs: 'ARQUITECTURA • WEB INSTITUCIONAL',
+        tagEn: 'ARCHITECTURE • CORPORATE WEB',
+        titleEs: 'KUBIK',
+        titleEn: 'KUBIK',
+        descEs: 'Web institucional y comercial para estudio de arquitectura especializado en diseño de interiores, espacios y desarrollo integral de proyectos desde los primeros bocetos hasta los detalles finales.',
+        descEn: 'Institutional and commercial website for an architecture studio specializing in interior design, spatial design, and end-to-end project development from initial sketches to final details.',
+        challengeEs: 'Presentar la identidad, filosofía y trayectoria del estudio con solidez, generando confianza para convertir visitas en consultas y solicitudes de nuevos proyectos.',
+        challengeEn: 'Present the studio’s identity, philosophy, and track record with rigor, building trust to turn visitors into inquiries and new project requests.',
+        solutionEs: 'Diseñamos una experiencia sobria y estructurada que destaca sus obras realizadas, sus áreas de arquitectura e interiorismo y canales directos de contacto comercial.',
+        solutionEn: 'We designed an understated, structured experience highlighting built works, architecture and interior design services, and direct commercial inquiry channels.',
+        deliverablesEs: ['Arquitectura', 'Diseño de Interiores', 'Diseño de Espacios', 'Desarrollo de Proyectos'],
+        deliverablesEn: ['Architecture', 'Interior Design', 'Spatial Design', 'Project Development'],
+        accent: 'from-zinc-400/20 via-zinc-900 to-zinc-950',
+        domain: 'kubikestudio.com.ar'
+      },
+      {
+        id: 4,
+        number: '05',
+        year: '2026',
+        filter: 'WEB',
+        tagEs: 'COACHING • FITNESS WEB',
+        tagEn: 'COACHING • FITNESS WEB',
+        titleEs: 'FITZORA',
+        titleEn: 'FITZORA',
+        descEs: 'Plataforma de coaching deportivo y bienestar que combina ciclismo, entrenamiento de fuerza y recuperación mediante programas personalizados.',
+        descEn: 'Sports coaching and wellness platform combining cycling, strength training, and recovery through personalized programs.',
+        challengeEs: 'Comunicar una propuesta integral de alto rendimiento para ciclistas sin que se perciba como un gimnasio tradicional o una tienda de bicicletas.',
+        challengeEn: 'Communicate a comprehensive high-performance proposition for cyclists without feeling like a traditional gym or bike shop.',
+        solutionEs: 'Diseñamos una web moderna y orientada a la conversión que integra coaching 1:1, ciclismo, fuerza, recuperación y bienestar en una experiencia clara y directa.',
+        solutionEn: 'We designed a modern, conversion-focused site integrating 1:1 coaching, cycling, strength, recovery, and wellness into a clear, seamless experience.',
+        deliverablesEs: ['Coaching 1:1', 'Ciclismo & Fuerza', 'Recuperación', 'Bienestar'],
+        deliverablesEn: ['1:1 Coaching', 'Cycling & Strength', 'Recovery', 'Wellness'],
+        accent: 'from-orange-500/30 via-zinc-900 to-zinc-950',
+        domain: 'fitzora.com'
+      },
+      {
+        id: 5,
+        number: '06',
+        year: '2026',
+        filter: 'ECOMMERCE',
+        tagEs: 'E-COMMERCE • LUXURY EDITORIAL',
+        tagEn: 'E-COMMERCE • LUXURY EDITORIAL',
+        titleEs: 'ESSENZA',
+        titleEn: 'ESSENZA',
+        descEs: 'Tienda online de perfumería de lujo enfocada en fragancias exclusivas, perfumes de autor y Extrait de Parfum, integrada con secciones editoriales como Our Story, The Atelier y Journal.',
+        descEn: 'Luxury perfumery online store focused on exclusive fragrances, niche scents, and Extrait de Parfum, paired with editorial sections including Our Story, The Atelier, and Journal.',
+        challengeEs: 'Construir una experiencia de e-commerce que transmita el nivel de la alta perfumería selectiva, evitando el formato frío de un catálogo convencional.',
+        challengeEn: 'Build an e-commerce experience that reflects the craft of selective haute perfumery, avoiding the cold feel of a conventional catalog.',
+        solutionEs: 'Diseñamos una tienda de estética editorial y minimalista que equilibra colecciones exclusivas y Extrait de Parfum con narrativa de marca a través de Our Story, The Atelier y Journal.',
+        solutionEn: 'We designed an editorial, minimalist storefront balancing exclusive collections and Extrait de Parfum with brand storytelling through Our Story, The Atelier, and Journal.',
+        deliverablesEs: ['Perfumería de Lujo', 'E-Commerce', 'Extrait de Parfum', 'Editorial'],
+        deliverablesEn: ['Luxury Perfumery', 'E-Commerce', 'Extrait de Parfum', 'Editorial'],
+        accent: 'from-amber-200/20 via-stone-900 to-zinc-950',
+        domain: 'essenzaparfums.com'
+      }
+    ];
+
+    // =========================================================
+    // SERVICES DATA (ES / EN)
+    // =========================================================
+    const SERVICES_DATA = {
+      es: [
+        {
+          num: '01',
+          code: 'WEB DESIGN & DEVELOPMENT',
+          title: 'Diseño & Desarrollo Web a Medida',
+          desc: 'Sitios web estratégicos, veloces y responsivos diseñados desde cero para posicionar tu marca y convertir visitas en oportunidades reales.',
+          tags: ['Landing Pages', 'Sitios Corporativos', 'E-Commerce', 'Responsive']
+        },
+        {
+          num: '02',
+          code: 'BRAND IDENTITY & VISUAL SYSTEMS',
+          title: 'Identidad Visual & Branding Digital',
+          desc: 'Una marca es mucho más que su logotipo. Es la forma en que se presenta, comunica y construye su propia personalidad.',
+          tags: ['Identidad Visual', 'UX/UI', 'Kit de Marca']
+        },
+        {
+          num: '03',
+          code: 'E-COMMERCE EXPERIENCES',
+          title: 'Tiendas Online & Catálogos Digitales',
+          desc: 'Experiencias de compra fluidas y persuasivas con foco en la presentación del producto, velocidad de carga y cierre sin fricciones.',
+          tags: ['E-Commerce', 'Arquitectura de Producto', 'Checkout Optimizado', 'Mobile First']
+        },
+        {
+          num: '04',
+          code: 'SEO & DIGITAL GROWTH',
+          title: 'SEO & Posicionamiento Web',
+          desc: 'Optimizamos tu sitio para que gane visibilidad en Google, atraiga tráfico calificado y convierta búsquedas en clientes y crecimiento sostenido.',
+          tags: ['SEO Técnico', 'Posicionamiento Google', 'Velocidad & Core Vitals', 'Crecimiento Orgánico'],
+          highlight: true
+        }
+      ],
+      en: [
+        {
+          num: '01',
+          code: 'WEB DESIGN & DEVELOPMENT',
+          title: 'Custom Web Design & Development',
+          desc: 'Strategic, fast, responsive websites crafted from scratch to position your brand and turn visitors into real business opportunities.',
+          tags: ['Landing Pages', 'Corporate Sites', 'E-Commerce', 'Responsive']
+        },
+        {
+          num: '02',
+          code: 'BRAND IDENTITY & VISUAL SYSTEMS',
+          title: 'Visual Identity & Digital Branding',
+          desc: 'A brand is much more than its logo. It is how it presents itself, communicates, and builds its own personality.',
+          tags: ['Visual Identity', 'UX/UI', 'Brand Kit']
+        },
+        {
+          num: '03',
+          code: 'E-COMMERCE EXPERIENCES',
+          title: 'Online Stores & Digital Catalogs',
+          desc: 'Seamless, persuasive shopping experiences focused on product presentation, loading speed, and frictionless conversion.',
+          tags: ['E-Commerce', 'Product Architecture', 'Optimized Checkout', 'Mobile First']
+        },
+        {
+          num: '04',
+          code: 'SEO & DIGITAL GROWTH',
+          title: 'SEO & Web Positioning',
+          desc: 'We optimize your site to boost visibility on Google, attract qualified traffic, and turn searches into clients and sustainable growth.',
+          tags: ['Technical SEO', 'Google Ranking', 'Speed & Core Vitals', 'Organic Growth'],
+          highlight: true
+        }
+      ]
+    };
+
+    // =========================================================
+    // TESTIMONIALS DATA (ES / EN)
+    // =========================================================
+    const TESTIMONIALS_DATA = {
+      es: [
+        { quote: '“Nacho entendió al toque lo que teníamos en la cabeza. Lo mejor fue poder hablar directo con él y resolver todo rápido, sin vueltas.”', author: 'Lucas Ferreyra', initials: 'LF', avatarBg: 'from-zinc-600 to-zinc-800' },
+        { quote: '“La verdad un placer laburar con Ignacio. Cumplió con cada fecha y la tienda quedó con la onda exacta que buscábamos.”', author: 'Matías Salgado', initials: 'MS', avatarBg: 'from-amber-700 to-zinc-800' },
+        { quote: '“Necesitábamos una web que no se sintiera fría ni genérica. Con Nacho dimos en la tecla desde el primer boceto.”', author: 'Valeria Méndez', initials: 'VM', avatarBg: 'from-rose-700 to-zinc-800' },
+        { quote: '“En pocas semanas ya teníamos la página andando y recibiendo consultas. Ignacio estuvo súper atento a cada detalle.”', author: 'Julián Peralta', initials: 'JP', avatarBg: 'from-orange-700 to-zinc-800' },
+        { quote: '“Nacho diseñó la página web de nuestra cafetería de arte! Un genio total, la página es hermosa y refleja creatividad y profesionalismo, estamos completamente obsesionadas.”', author: 'Camila Benítez', initials: 'CB', avatarBg: 'from-stone-600 to-zinc-800' },
+        { quote: '“Cero estrés. Le pasé la idea a Ignacio, se encargó de todo y nos entregó una web rápida y fácil de usar.”', author: 'Daniela Belen', initials: 'DB', avatarBg: 'from-slate-600 to-zinc-800' },
+        { quote: '“Lo que más valoré fue la buena onda y la claridad de Nacho. Siempre respondió rápido y explicó cada paso sin complicarla.”', author: 'Sofía Domínguez', initials: 'SD', avatarBg: 'from-red-700 to-zinc-800' },
+        { quote: '“Teníamos una idea medio verde y entre charlas con Ignacio quedó un proyecto súper sólido. Volvería a elegirlo sin dudarlo.”', author: 'Tomás Herrera', initials: 'TH', avatarBg: 'from-sky-800 to-zinc-900' },
+        { quote: '“La página se ve increíble en el celular, que es por donde nos llega casi todo el mundo. Un genio Nacho.”', author: 'Agustina Lucero', initials: 'AL', avatarBg: 'from-neutral-600 to-zinc-800' },
+        { quote: '“Trato súper cercano de principio a fin. Ignacio cumplió con todo lo que acordamos y nos dio una mano hasta después de publicar.”', author: 'Nicolás Vega', initials: 'NV', avatarBg: 'from-amber-800 to-zinc-900' }
+      ],
+      en: [
+        { quote: '“Nacho immediately got what we had in mind. The best part was talking directly with him and sorting everything out quickly.”', author: 'Lucas Ferreyra', initials: 'LF', avatarBg: 'from-zinc-600 to-zinc-800' },
+        { quote: '“Honestly a pleasure working with Ignacio. He hit every deadline and the store came out with the exact vibe we wanted.”', author: 'Matías Salgado', initials: 'MS', avatarBg: 'from-amber-700 to-zinc-800' },
+        { quote: '“We needed a website that didn’t feel cold or generic. With Nacho we nailed it from the very first draft.”', author: 'Valeria Méndez', initials: 'VM', avatarBg: 'from-rose-700 to-zinc-800' },
+        { quote: '“In just a few weeks the site was live and bringing in inquiries. Ignacio was super attentive to every single detail.”', author: 'Julián Peralta', initials: 'JP', avatarBg: 'from-orange-700 to-zinc-800' },
+        { quote: '“Nacho designed the website for our art café! A total genius, the site is gorgeous and reflects creativity and professionalism—we are completely obsessed.”', author: 'Camila Benítez', initials: 'CB', avatarBg: 'from-stone-600 to-zinc-800' },
+        { quote: '“Zero stress. I shared the idea with Ignacio, he handled everything, and delivered a fast, easy-to-use site.”', author: 'Daniela Belen', initials: 'DB', avatarBg: 'from-slate-600 to-zinc-800' },
+        { quote: '“What I valued most was Nacho’s great attitude and clarity. He always replied fast and explained every step simply.”', author: 'Sofía Domínguez', initials: 'SD', avatarBg: 'from-red-700 to-zinc-800' },
+        { quote: '“Our idea was still rough, and chatting with Ignacio turned it into a really solid project. I’d work with him again anytime.”', author: 'Tomás Herrera', initials: 'TH', avatarBg: 'from-sky-800 to-zinc-900' },
+        { quote: '“The site looks amazing on mobile, which is where almost all our visitors come from. Nacho nailed it.”', author: 'Agustina Lucero', initials: 'AL', avatarBg: 'from-neutral-600 to-zinc-800' },
+        { quote: '“Super friendly and direct from start to finish. Ignacio delivered everything we agreed on and even helped after launch.”', author: 'Nicolás Vega', initials: 'NV', avatarBg: 'from-amber-800 to-zinc-900' }
+      ]
+    };
+
+    // =========================================================
+    // FAQ DATA (ES / EN — INCLUDING UPDATED QUESTION 04)
+    // =========================================================
+    const FAQ_DATA = {
+      es: [
+        {
+          num: '01',
+          q: '¿Cuánto tiempo demora el desarrollo de un sitio web?',
+          a: 'Dependiendo del alcance y complejidad, una landing page estratégica toma entre 1 y 2 semanas, mientras que un sitio institucional completo o e-commerce demora entre 2 y 4 semanas desde la definición inicial.'
+        },
+        {
+          num: '02',
+          q: '¿Cómo es la forma de trabajo y comunicación?',
+          a: 'Trabajás directamente conmigo de principio a fin, sin intermediarios. Avanzamos por etapas claras con entregas parciales y feedback continuo por WhatsApp o videollamada para que veas el progreso real en todo momento.'
+        },
+        {
+          num: '03',
+          q: '¿El sitio queda optimizado para celulares y buscadores (SEO)?',
+          a: 'Sí, todos los proyectos se diseñan con enfoque Mobile-First, tiempos de carga ultrarrápidos, estructura semántica limpia y configuración técnica de SEO on-page lista para indexar en Google.'
+        },
+        {
+          num: '04',
+          q: '¿Cuánto cuesta desarrollar una página web?',
+          a: 'Cada proyecto tiene necesidades diferentes, por eso no trabajo con un precio único para todos. El presupuesto se define según el alcance, las funcionalidades y los objetivos de tu negocio. Podés contarme tu idea y prepararé una propuesta acorde.'
+        },
+        {
+          num: '05',
+          q: '¿Qué pasa una vez que entregamos el proyecto?',
+          a: 'Te entrego el control total del sitio, dominio y accesos, junto con una guía práctica para que puedas actualizar textos o imágenes fácilmente. Además, cuento con planes opcionales de soporte y evolución continua.'
+        }
+      ],
+      en: [
+        {
+          num: '01',
+          q: 'How long does it take to build a website?',
+          a: 'Depending on scope and complexity, a strategic landing page takes 1 to 2 weeks, while a full corporate website or e-commerce store takes between 2 and 4 weeks from kickoff.'
+        },
+        {
+          num: '02',
+          q: 'How do workflow and communication work?',
+          a: 'You work directly with me from start to finish with no middlemen. We progress through clear milestones with ongoing previews and feedback via WhatsApp or video calls.'
+        },
+        {
+          num: '03',
+          q: 'Is the website optimized for mobile devices and SEO?',
+          a: 'Yes. Every project is built mobile-first with fast load speeds, clean semantic structure, and on-page technical SEO ready for search engines.'
+        },
+        {
+          num: '04',
+          q: 'How much does it cost to develop a website?',
+          a: 'Every project has different requirements, which is why I do not use a one-size-fits-all price. The quote is tailored to your scope, features, and business goals. Tell me about your idea and I will prepare a custom proposal.'
+        },
+        {
+          num: '05',
+          q: 'What happens once the project is launched?',
+          a: 'You receive full ownership of your site, domain, and credentials, along with a practical walkthrough so you can update content easily. Optional ongoing support plans are also available.'
+        }
+      ]
+    };
+
+    // =========================================================
+    // RENDERERS: RIBBONS, SERVICES, TESTIMONIALS, FAQ, ARCHIVE
+    // =========================================================
+    function renderRibbons() {
+      const wordsEs = ['DISEÑO WEB', 'BRANDING', 'FRAMER EXPERT', 'E-COMMERCE', 'UX / UI', 'ESTRATEGIA DIGITAL'];
+      const wordsEn = ['WEB DESIGN', 'BRANDING', 'FRAMER EXPERT', 'E-COMMERCE', 'UX / UI', 'DIGITAL STRATEGY'];
+      const words = currentLang === 'en' ? wordsEn : wordsEs;
+
+      const kineticTrack = document.getElementById('kineticRibbonTrack');
+      const archiveKineticTrack = document.getElementById('archiveKineticRibbonTrack');
+      const itemsHtml = [...words, ...words, ...words, ...words].map(w => `
+        <span class="inline-flex items-center gap-6 sm:gap-8 px-4 sm:px-6 font-mono text-sm sm:text-base uppercase tracking-[0.22em] text-textSecondary">
+          <span>${w}</span>
+          <span class="marquee-symbol-spin inline-block text-[#FF2E2E] text-lg leading-none">✦</span>
+        </span>
+      `).join('');
+
+      if (kineticTrack) {
+        kineticTrack.innerHTML = itemsHtml;
+      }
+      if (archiveKineticTrack) {
+        archiveKineticTrack.innerHTML = itemsHtml;
+      }
+
+      const crossedTrack = document.getElementById('heroCrossedRibbonTrack');
+      if (crossedTrack) {
+        const crossedHtml = [...words, ...words, ...words, ...words].map(w => `
+          <span class="inline-flex items-center gap-5 px-4 font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-zinc-200 whitespace-nowrap shrink-0">
+            <span>${w}</span>
+            <span class="text-[#FF2E2E]">●</span>
+          </span>
+        `).join('');
+        crossedTrack.innerHTML = crossedHtml;
+      }
+    }
+
+    function renderServices() {
+      const container = document.getElementById('servicesStackList');
+      if (!container) return;
+      const list = SERVICES_DATA[currentLang] || SERVICES_DATA.es;
+
+      container.innerHTML = list.map((item, idx) => {
+        const isLastHighlight = Boolean(item.highlight);
+        const topOffset = 104 + idx * 16;
+
+        if (isLastHighlight) {
+          return `
+            <article style="top: ${topOffset}px"
+              class="service-stack-card sticky rounded-[24px] bg-[#FF2E2E] border border-white/15 p-6 sm:p-9 shadow-2xl shadow-black/60 text-white">
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-white">
+                  <span>${item.num}</span>
+                  <span class="w-6 h-[1px] bg-white/50"></span>
+                  <span>${item.code}</span>
+                </div>
+                <button type="button" onclick="openBriefModal()" aria-label="${item.title}"
+                  class="w-10 h-10 rounded-full bg-[#111113] text-white flex items-center justify-center hover:scale-105 transition-transform cursor-pointer">
+                  ↗
+                </button>
+              </div>
+
+              <h3 class="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white mb-3">
+                ${item.title}
+              </h3>
+              <p class="text-sm sm:text-base text-white/95 leading-relaxed max-w-2xl mb-6">
+                ${item.desc}
+              </p>
+
+              <div class="pt-5 border-t border-white/25 flex flex-wrap gap-2">
+                ${item.tags.map(t => `
+                  <span class="px-3 py-1 rounded-full bg-black/20 border border-white/25 font-mono text-[11px] text-white">
+                    ${t}
+                  </span>
+                `).join('')}
+              </div>
+            </article>
+          `;
+        }
+
+        return `
+          <article style="top: ${topOffset}px"
+            class="service-stack-card sticky rounded-[24px] bg-surface border border-borderHairline hover:border-zinc-700 p-6 sm:p-9 shadow-2xl shadow-black/60">
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <div class="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-textMuted">
+                <span class="text-textPrimary">${item.num}</span>
+                <span class="w-6 h-[1px] bg-borderHairline"></span>
+                <span>${item.code}</span>
+              </div>
+              <button type="button" onclick="openBriefModal()" aria-label="${item.title}"
+                class="w-10 h-10 rounded-full bg-bgBase border border-borderHairline text-textPrimary hover:bg-textPrimary hover:text-bgBase flex items-center justify-center transition-colors cursor-pointer">
+                ↗
+              </button>
+            </div>
+
+            <h3 class="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-textPrimary mb-3">
+              ${item.title}
+            </h3>
+            <p class="text-sm sm:text-base text-textSecondary leading-relaxed max-w-2xl mb-6">
+              ${item.desc}
+            </p>
+
+            <div class="pt-5 border-t border-borderHairline flex flex-wrap gap-2">
+              ${item.tags.map(t => `
+                <span class="px-3 py-1 rounded-full bg-bgBase border border-borderHairline font-mono text-[11px] text-textSecondary">
+                  ${t}
+                </span>
+              `).join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderTestimonials() {
+      const row1 = document.getElementById('tickerRow1');
+      const row2 = document.getElementById('tickerRow2');
+      if (!row1 || !row2) return;
+
+      const items = TESTIMONIALS_DATA[currentLang] || TESTIMONIALS_DATA.es;
+      const firstGroup = items.slice(0, 5);
+      const secondGroup = items.slice(5, 10);
+
+      const buildCard = (t) => `
+        <article class="w-[310px] sm:w-[390px] shrink-0 bg-[#111113] text-textPrimary border border-black/20 rounded-[22px] p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-xl shadow-black/25">
+          <p class="text-sm sm:text-base text-textPrimary/95 leading-relaxed font-normal">
+            ${t.quote}
+          </p>
+          <div class="flex items-center justify-between pt-4 border-t border-borderHairline">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br ${t.avatarBg} border border-white/15 flex items-center justify-center shrink-0">
+                <span class="font-mono text-[11px] font-semibold text-white tracking-wider">${t.initials}</span>
+              </div>
+              <p class="text-xs sm:text-sm font-semibold text-textPrimary">${t.author}</p>
+            </div>
+            <span class="text-yellow-400 font-mono text-xs">★★★★★</span>
+          </div>
+        </article>
+      `;
+
+      row1.innerHTML = [...firstGroup, ...firstGroup].map(buildCard).join('');
+      row2.innerHTML = [...secondGroup, ...secondGroup].map(buildCard).join('');
+    }
+
+    function renderFaq() {
+      const items = FAQ_DATA[currentLang] || FAQ_DATA.es;
+      const buildFaqHtml = (cardSurfaceClass) => items.map((item, idx) => `
+        <div class="faq-item ${idx === 0 ? 'open' : ''} ${cardSurfaceClass} border border-borderHairline rounded-[20px] transition-colors hover:border-zinc-700">
+          <button type="button" onclick="toggleFaqItem(this)"
+            class="w-full px-6 py-5 sm:px-7 sm:py-6 flex items-center justify-between gap-4 text-left cursor-pointer">
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-xs text-[#FF2E2E] shrink-0">${item.num}</span>
+              <span class="text-base sm:text-lg font-semibold text-textPrimary leading-snug">${item.q}</span>
+            </div>
+            <span class="faq-icon w-8 h-8 rounded-full bg-bgBase border border-borderHairline text-textPrimary flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 stroke-current block" fill="none" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                <line x1="8" y1="3" x2="8" y2="13" />
+                <line x1="3" y1="8" x2="13" y2="8" />
+              </svg>
+            </span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="px-6 sm:px-7 pb-6 pl-14 sm:pl-16 text-sm sm:text-base text-textSecondary leading-relaxed">
+                ${item.a}
+              </p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const homeFaq = document.getElementById('faqAccordion');
+      if (homeFaq) homeFaq.innerHTML = buildFaqHtml('bg-surface/80');
+
+      const archiveFaq = document.getElementById('archiveFaqAccordion');
+      if (archiveFaq) archiveFaq.innerHTML = buildFaqHtml('bg-[#111113] shadow-xl shadow-black/25');
+    }
+
+    function toggleFaqItem(btn) {
+      const item = btn.closest('.faq-item');
+      const container = btn.closest('#faqAccordion, #archiveFaqAccordion');
+      if (!item || !container) return;
+      const isOpen = item.classList.contains('open');
+      container.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // =========================================================
+    // FULL ARCHIVE PAGE ('TODOS LOS PROYECTOS')
+    // =========================================================
+    function renderArchiveFilters() {
+      const container = document.getElementById('archiveFilters');
+      if (!container) return;
+
+      const filters = currentLang === 'en'
+        ? [
+            { key: 'ALL', label: 'All' },
+            { key: 'WEB', label: 'Web & Framer' },
+            { key: 'BRANDING', label: 'Branding' },
+            { key: 'ECOMMERCE', label: 'E-Commerce' }
+          ]
+        : [
+            { key: 'ALL', label: 'Todos' },
+            { key: 'WEB', label: 'Web & Framer' },
+            { key: 'BRANDING', label: 'Branding' },
+            { key: 'ECOMMERCE', label: 'E-Commerce' }
+          ];
+
+      container.innerHTML = filters.map(f => {
+        const active = currentArchiveFilter === f.key;
+        return `
+          <button type="button" onclick="setArchiveFilter('${f.key}')"
+            class="px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider border transition-colors cursor-pointer ${
+              active
+                ? 'bg-textPrimary text-bgBase border-textPrimary font-semibold'
+                : 'bg-surface/80 text-textSecondary border-borderHairline hover:text-textPrimary hover:border-zinc-600'
+            }">
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderArchiveProjects() {
+      const grid = document.getElementById('archiveProjectsGrid');
+      if (!grid) return;
+
+      const filtered = currentArchiveFilter === 'ALL'
+        ? ALL_PROJECTS_ARCHIVE
+        : ALL_PROJECTS_ARCHIVE.filter(p => p.filter === currentArchiveFilter);
+
+      grid.innerHTML = filtered.map(p => {
+        const title = currentLang === 'en' ? p.titleEn : p.titleEs;
+        const desc = currentLang === 'en' ? p.descEn : p.descEs;
+        const tag = currentLang === 'en' ? p.tagEn : p.tagEs;
+        const viewLabel = currentLang === 'en' ? 'View case' : 'Ver caso';
+
+        return `
+          <article onclick="openCaseStudy(${p.id})" data-cursor-label="VER CASO ↗" data-cursor-label-en="VIEW CASE ↗"
+            class="group bg-surface/90 border border-borderHairline hover:border-zinc-600 rounded-[24px] p-5 sm:p-6 flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-1 shadow-xl shadow-black/40 cursor-pointer">
+            <div>
+              <!-- Visual Preview Window -->
+              <div class="relative aspect-[16/10] rounded-2xl bg-gradient-to-br ${p.accent} border border-borderHairline overflow-hidden p-4 flex flex-col justify-between mb-6">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] text-zinc-400 bg-bgBase/80 border border-borderHairline px-2.5 py-1 rounded-full">${p.domain}</span>
+                  <span class="font-mono text-[10px] text-zinc-300">${p.year}</span>
+                </div>
+                <div class="my-auto">
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-400 block">${p.number}</span>
+                  <p class="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-white mt-0.5 group-hover:translate-x-1 transition-transform">
+                    ${title}
+                  </p>
+                </div>
+                <div class="flex items-center justify-between text-[10px] font-mono text-zinc-400">
+                  <span>IGNAZIO® ARCHIVE</span>
+                  <span class="text-white">↗</span>
+                </div>
+              </div>
+
+              <!-- Meta & Summary -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] text-textMuted uppercase tracking-wider">${tag}</span>
+                <span class="font-mono text-xs text-textSecondary">${p.number}</span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-extrabold text-textPrimary tracking-tight mb-2.5">
+                ${title}
+              </h3>
+              <p class="text-sm text-textSecondary leading-relaxed">
+                ${desc}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-borderHairline flex items-center justify-between">
+              <span class="font-mono text-xs text-textPrimary group-hover:underline">${viewLabel} →</span>
+              <span class="w-8 h-8 rounded-full bg-bgBase border border-borderHairline group-hover:bg-textPrimary group-hover:text-bgBase flex items-center justify-center text-xs transition-colors">
+                ↗
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setArchiveFilter(filterKey) {
+      currentArchiveFilter = filterKey;
+      renderArchiveFilters();
+      renderArchiveProjects();
+    }
+
+    function safeUpdateHash(hashValue) {
+      try {
+        if (window.location.hash !== hashValue) {
+          window.location.hash = hashValue;
+        }
+      } catch (err) {
+        // Ignore hash restrictions in sandboxed environments
+      }
+    }
+
+    function toggleHomeSections(showHome) {
+      const homeSelectors = [
+        '#top',
+        '.marquee-ribbon',
+        '#proyectos',
+        '#servicios',
+        '#statsBarSection',
+        '#testimonios',
+        '.crossed-ribbon-wrapper',
+        '#sobre-mi',
+        '#proceso',
+        '#faq',
+        'body > footer'
+      ];
+
+      homeSelectors.forEach(sel => {
+        document.querySelectorAll(sel).forEach(el => {
+          if (showHome) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        });
+      });
+
+      const archivePage = document.getElementById('allProjectsPage');
+      if (archivePage) {
+        if (showHome) {
+          archivePage.classList.add('hidden');
+        } else {
+          archivePage.classList.remove('hidden');
+        }
+      }
+    }
+
+    function openAllProjectsPage(event) {
+      if (event) event.preventDefault();
+      toggleHomeSections(false);
+      renderArchiveFilters();
+      renderArchiveProjects();
+      initModerneoButtons();
+      safeUpdateHash('#todos-los-proyectos');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.dispatchEvent(new Event('resize'));
+    }
+
+    function closeAllProjectsPage(targetHash = '#top') {
+      toggleHomeSections(true);
+      safeUpdateHash(targetHash);
+      if (targetHash && targetHash !== '#top') {
+        const targetEl = document.querySelector(targetHash);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // LANGUAGE SWITCHER (ES / EN)
+    // =========================================================
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'es';
+      document.documentElement.lang = currentLang;
+
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
+
+      const heroRich = document.getElementById('heroSubtitleRich');
+      if (heroRich && dict['hero.subtitleRich']) {
+        heroRich.innerHTML = dict['hero.subtitleRich'];
+      }
+
+      // Sync desktop & mobile language pill states
+      const activeClasses = ['bg-textPrimary', 'text-bgBase'];
+      const inactiveClasses = ['text-textMuted', 'hover:text-textPrimary'];
+
+      [
+        ['langBtnEs', 'es'],
+        ['langBtnEn', 'en'],
+        ['mobileLangBtnEs', 'es'],
+        ['mobileLangBtnEn', 'en']
+      ].forEach(([id, code]) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        if (currentLang === code) {
+          btn.classList.add(...activeClasses);
+          btn.classList.remove(...inactiveClasses);
+        } else {
+          btn.classList.remove(...activeClasses);
+          btn.classList.add(...inactiveClasses);
+        }
+      });
+
+      renderRibbons();
+      renderServices();
+      renderTestimonials();
+      renderFaq();
+      renderArchiveFilters();
+      renderArchiveProjects();
+      initModerneoButtons();
+    }
+
+    // =========================================================
+    // MOBILE MENU, MODALS & EMAIL COPY
+    // =========================================================
+    function toggleMobileMenu() {
+      const panel = document.getElementById('mobileNavDropdown');
+      const toggle = document.getElementById('mobileMenuToggle');
+      const iconOpen = document.getElementById('mobileMenuIconOpen');
+      const iconClose = document.getElementById('mobileMenuIconClose');
+      if (!panel) return;
+
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        if (toggle) toggle.setAttribute('aria-expanded', 'true');
+        if (iconOpen) iconOpen.classList.add('hidden');
+        if (iconClose) iconClose.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    }
+
+    function closeMobileMenu() {
+      const panel = document.getElementById('mobileNavDropdown');
+      const toggle = document.getElementById('mobileMenuToggle');
+      const iconOpen = document.getElementById('mobileMenuIconOpen');
+      const iconClose = document.getElementById('mobileMenuIconClose');
+      if (panel) panel.classList.add('hidden');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      if (iconOpen) iconOpen.classList.remove('hidden');
+      if (iconClose) iconClose.classList.add('hidden');
+    }
+
+    function openCaseStudy(index) {
+      const project = ALL_PROJECTS_ARCHIVE.find(p => p.id === index) || ALL_PROJECTS_ARCHIVE[0];
+      const modal = document.getElementById('caseModal');
+      if (!modal || !project) return;
+
+      const isEn = currentLang === 'en';
+      document.getElementById('modalCaseMeta').textContent = `${project.number} / ${isEn ? 'CASE STUDY' : 'CASO DE ESTUDIO'} — ${project.year}`;
+      document.getElementById('modalCaseTitle').textContent = isEn ? project.titleEn : project.titleEs;
+      document.getElementById('modalCaseSubtitle').textContent = isEn ? project.descEn : project.descEs;
+      document.getElementById('modalCaseChallenge').textContent = isEn ? project.challengeEn : project.challengeEs;
+      document.getElementById('modalCaseSolution').textContent = isEn ? project.solutionEn : project.solutionEs;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCaseStudy() {
+      const modal = document.getElementById('caseModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openBriefModal() {
+      const modal = document.getElementById('briefModal');
+      const form = document.getElementById('briefForm');
+      const success = document.getElementById('briefSuccess');
+      if (!modal) return;
+
+      if (form) form.classList.remove('hidden');
+      if (success) success.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBriefModal() {
+      const modal = document.getElementById('briefModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleBriefSubmit(event) {
+      event.preventDefault();
+      const form = document.getElementById('briefForm');
+      const success = document.getElementById('briefSuccess');
+      if (form) form.classList.add('hidden');
+      if (success) success.classList.remove('hidden');
+    }
+
+    function copyEmailAddress(btnId = 'copyEmailBtn', iconId = 'copyEmailIcon', labelId = 'copyEmailLabel') {
+      const email = 'ignaciocreativestudio@gmail.com';
+      const fallback = document.getElementById('clipboardFallback');
+      if (fallback) {
+        fallback.value = email;
+        fallback.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          // Ignore clipboard fallback errors
+        }
+      }
+
+      const iconEl = document.getElementById(iconId);
+      const labelEl = document.getElementById(labelId);
+      if (iconEl) iconEl.textContent = '✓';
+      if (labelEl) labelEl.textContent = currentLang === 'en' ? 'Email copied!' : '¡Email copiado!';
+
+      setTimeout(() => {
+        if (iconEl) iconEl.textContent = '⧉';
+        if (labelEl) labelEl.textContent = email;
+      }, 2200);
+    }
+
+    // =========================================================
+    // KINETIC MODERNEO BUTTONS (SAFE IDEMPOTENT SPLIT)
+    // =========================================================
+    function initModerneoButtons() {
+      document.querySelectorAll('.moderneo-btn').forEach(btn => {
+        const label = btn.querySelector('.moderneo-kinetic-label');
+        if (!label) return;
+
+        // Avoid double-wrapping already processed labels unless i18n replaced text
+        if (label.querySelector('.moderneo-text-wrap')) return;
+
+        const rawText = label.textContent.trim();
+        const swipeMode = btn.getAttribute('data-swipe-from') || 'bottom';
+        const duration = btn.getAttribute('data-duration') || '360';
+        const stagger = parseInt(btn.getAttribute('data-stagger') || '22', 10);
+
+        const wrap = document.createElement('span');
+        wrap.className = 'moderneo-text-wrap';
+        wrap.style.setProperty('--motion-duration', `${duration}ms`);
+
+        [...rawText].forEach((char, i) => {
+          const span = document.createElement('span');
+          span.className = 'moderneo-char';
+          const dir = swipeMode === 'alternate' ? (i % 2 === 0 ? 'bottom' : 'top') : swipeMode;
+          span.setAttribute('data-from', dir);
+          span.style.setProperty('--char-delay', `${i * stagger}ms`);
+          span.textContent = char === ' ' ? '\u00A0' : char;
+
+          const clone = document.createElement('span');
+          clone.className = 'moderneo-char-clone';
+          clone.setAttribute('aria-hidden', 'true');
+          clone.textContent = char === ' ' ? '\u00A0' : char;
+
+          span.appendChild(clone);
+          wrap.appendChild(span);
+        });
+
+        label.textContent = '';
+        label.appendChild(wrap);
+      });
+    }
+
+    // =========================================================
+    // STICKY STACKING DEPTH EFFECT
+    // =========================================================
+    function updateStackDepthEffect() {
+      const cards = document.querySelectorAll('.stack-card');
+      cards.forEach((card, idx) => {
+        const rect = card.getBoundingClientRect();
+        const nextCard = cards[idx + 1];
+        if (!nextCard) {
+          card.style.transform = 'scale(1)';
+          card.style.filter = 'brightness(1)';
+          return;
+        }
+        const nextRect = nextCard.getBoundingClientRect();
+        const overlap = Math.max(0, Math.min(1, (rect.bottom - nextRect.top) / 260));
+        const scale = 1 - overlap * 0.035;
+        const brightness = 1 - overlap * 0.14;
+        card.style.transform = `scale(${scale.toFixed(4)})`;
+        card.style.filter = `brightness(${brightness.toFixed(3)})`;
+      });
+    }
+
+    // =========================================================
+    // INTERACTIVE HERO ARCHITECTURAL GRID CANVAS
+    // =========================================================
+    function initInteractiveHeroGrid(canvasId, sectionSelector) {
+      const canvas = document.getElementById(canvasId);
+      const section = canvas ? canvas.closest(sectionSelector) : null;
+      if (!canvas || !section) return;
+
+      const ctx = canvas.getContext('2d');
+      const cellSize = 64;
+      const mouse = { x: -9999, y: -9999, active: false };
+
+      function resize() {
+        const rect = section.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      section.addEventListener('mousemove', (e) => {
+        const rect = section.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        mouse.active = true;
+      });
+
+      section.addEventListener('mouseleave', () => {
+        mouse.active = false;
+      });
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      function render() {
+        const rect = section.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+
+        if (mouse.active && rect.width > 0 && rect.height > 0) {
+          const radius = 210;
+          const startCol = Math.max(0, Math.floor((mouse.x - radius) / cellSize));
+          const endCol = Math.ceil((mouse.x + radius) / cellSize);
+          const startRow = Math.max(0, Math.floor((mouse.y - radius) / cellSize));
+          const endRow = Math.ceil((mouse.y + radius) / cellSize);
+
+          for (let c = startCol; c <= endCol; c++) {
+            for (let r = startRow; r <= endRow; r++) {
+              const cx = c * cellSize + cellSize * 0.5;
+              const cy = r * cellSize + cellSize * 0.5;
+              const dist = Math.hypot(cx - mouse.x, cy - mouse.y);
+              if (dist < radius) {
+                const intensity = Math.pow(1 - dist / radius, 2);
+                ctx.fillStyle = `rgba(255, 46, 46, ${(intensity * 0.14).toFixed(4)})`;
+                ctx.fillRect(c * cellSize + 1, r * cellSize + 1, cellSize - 2, cellSize - 2);
+                ctx.strokeStyle = `rgba(255, 255, 255, ${(intensity * 0.18).toFixed(4)})`;
+                ctx.lineWidth = 1;
+                ctx.strokeRect(c * cellSize + 0.5, r * cellSize + 0.5, cellSize - 1, cellSize - 1);
+              }
+            }
+          }
+        }
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    // =========================================================
+    // STATS BAR ANIMATION (SCROLL TRIGGER + HOVER/CLICK REPLAY)
+    // =========================================================
+    function animateStatCell(cell) {
+      if (!cell || cell.dataset.animating === '1') return;
+      cell.dataset.animating = '1';
+
+      const primary = cell.querySelector('.stat-counter');
+      const secondary = cell.querySelector('.stat-counter-secondary');
+      const duration = 950;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        if (primary) {
+          if (primary.dataset.target) {
+            const target = parseInt(primary.dataset.target, 10);
+            primary.textContent = Math.round(target * eased);
+          } else if (primary.dataset.rangeFrom && primary.dataset.rangeTo) {
+            const fromTarget = parseInt(primary.dataset.rangeFrom, 10);
+            const toTarget = parseInt(primary.dataset.rangeTo, 10);
+            primary.textContent = `${Math.round(fromTarget * eased)}–${Math.round(toTarget * eased)}`;
+          } else if (primary.dataset.pairLeft && primary.dataset.pairRight) {
+            const leftTarget = parseInt(primary.dataset.pairLeft, 10);
+            const rightTarget = parseInt(primary.dataset.pairRight, 10);
+            primary.textContent = Math.round(leftTarget * eased);
+            if (secondary) secondary.textContent = Math.round(rightTarget * eased);
+          }
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          cell.dataset.animating = '0';
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function replaySingleStat(cell) {
+      animateStatCell(cell);
+    }
+
+    function initStatsBarInteraction() {
+      const section = document.getElementById('statsBarSection');
+      if (!section) return;
+
+      const cells = section.querySelectorAll('.stat-pill-cell');
+      cells.forEach(cell => {
+        cell.addEventListener('mouseenter', () => animateStatCell(cell));
+      });
+
+      let playedOnScroll = false;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !playedOnScroll) {
+            playedOnScroll = true;
+            cells.forEach((cell, idx) => {
+              setTimeout(() => animateStatCell(cell), idx * 120);
+            });
+          }
+        });
+      }, { threshold: 0.35 });
+
+      observer.observe(section);
+    }
+
+    // =========================================================
+    // CONTEXTUAL CURSOR & FLUID TRAIL SIMULATION
+    // =========================================================
+    function initFluidCursor() {
+      const canvas = document.getElementById('fluidCursorCanvas');
+      if (!canvas) return;
+
+      const isTouch = window.matchMedia('(pointer: coarse)').matches;
+      if (isTouch) return;
+
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const pointer = { x: width / 2, y: height / 2, active: false };
+      const follower = { x: width / 2, y: height / 2 };
+      const trail = [];
+      let cursorLabel = '';
+      let isHoverInteractive = false;
+
+      window.addEventListener('mousemove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+
+        trail.push({ x: e.clientX, y: e.clientY, alpha: 0.45, radius: 14 });
+        if (trail.length > 18) trail.shift();
+
+        const labeledEl = e.target.closest('[data-cursor-label]');
+        if (labeledEl) {
+          cursorLabel = currentLang === 'en'
+            ? (labeledEl.getAttribute('data-cursor-label-en') || labeledEl.getAttribute('data-cursor-label'))
+            : labeledEl.getAttribute('data-cursor-label');
+        } else {
+          cursorLabel = '';
+        }
+
+        isHoverInteractive = Boolean(e.target.closest('a, button, [role="button"], input, textarea, label'));
+      });
+
+      window.addEventListener('mouseleave', () => {
+        pointer.active = false;
+      });
+
+      function render() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Soft fluid trail
+        for (let i = 0; i < trail.length; i++) {
+          const pt = trail[i];
+          pt.alpha *= 0.9;
+          pt.radius *= 0.96;
+          if (pt.alpha > 0.01) {
+            const grad = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, pt.radius);
+            grad.addColorStop(0, `rgba(255, 46, 46, ${pt.alpha * 0.35})`);
+            grad.addColorStop(1, 'rgba(255, 46, 46, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        if (pointer.active) {
+          follower.x += (pointer.x - follower.x) * 0.2;
+          follower.y += (pointer.y - follower.y) * 0.2;
+
+          if (cursorLabel) {
+            // Contextual pill badge
+            ctx.font = '600 10px "JetBrains Mono", monospace';
+            const textWidth = ctx.measureText(cursorLabel).width;
+            const pillW = textWidth + 24;
+            const pillH = 28;
+            const px = follower.x - pillW / 2;
+            const py = follower.y - pillH / 2 - 22;
+
+            ctx.fillStyle = 'rgba(17, 17, 19, 0.92)';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(px, py, pillW, pillH, 999);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#F4F4F5';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(cursorLabel, follower.x, py + pillH / 2);
+          } else {
+            // Magnetic ring
+            const ringRadius = isHoverInteractive ? 18 : 10;
+            ctx.strokeStyle = isHoverInteractive ? 'rgba(255, 46, 46, 0.85)' : 'rgba(244, 244, 245, 0.45)';
+            ctx.lineWidth = 1.25;
+            ctx.beginPath();
+            ctx.arc(follower.x, follower.y, ringRadius, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    // =========================================================
+    // CTA INTERACTIVE DISTORTED NODE GRID CANVAS
+    // =========================================================
+    function initCtaNodeGrid(cardId, canvasId) {
+      const card = document.getElementById(cardId);
+      const canvas = document.getElementById(canvasId);
+      if (!card || !canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      const spacing = 34;
+      const mouse = { x: -9999, y: -9999, active: false };
+      let time = 0;
+
+      function resize() {
+        const w = card.clientWidth;
+        const h = card.clientHeight;
+        if (w <= 0 || h <= 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        mouse.active = true;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        mouse.active = false;
+      });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => resize());
+        ro.observe(card);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function render() {
+        const w = card.clientWidth;
+        const h = card.clientHeight;
+        if (w === 0 || h === 0) {
+          requestAnimationFrame(render);
+          return;
+        }
+
+        ctx.clearRect(0, 0, w, h);
+        time += 0.022;
+
+        // Extend grid 1 cell beyond edges so wave/cursor displacement never leaves an empty gap or seam
+        const cols = Math.ceil(w / spacing) + 3;
+        const rows = Math.ceil(h / spacing) + 3;
+        const offsetX = ((w - (cols - 3) * spacing) * 0.5) - spacing;
+        const offsetY = ((h - (rows - 3) * spacing) * 0.5) - spacing;
+        const points = [];
+
+        for (let r = 0; r < rows; r++) {
+          const rowPts = [];
+          for (let c = 0; c < cols; c++) {
+            const baseX = offsetX + c * spacing;
+            const baseY = offsetY + r * spacing;
+
+            let dx = Math.sin(time + r * 0.45 + c * 0.3) * 2.2;
+            let dy = Math.cos(time + c * 0.45 + r * 0.3) * 2.2;
+            let boost = 0;
+
+            if (mouse.active) {
+              const distX = baseX - mouse.x;
+              const distY = baseY - mouse.y;
+              const dist = Math.hypot(distX, distY);
+              const maxDist = 185;
+              if (dist < maxDist && dist > 0.001) {
+                const force = Math.pow(1 - dist / maxDist, 2);
+                dx += (distX / dist) * force * 26;
+                dy += (distY / dist) * force * 26;
+                boost = force;
+              }
+            }
+
+            rowPts.push({ x: baseX + dx, y: baseY + dy, boost });
+          }
+          points.push(rowPts);
+        }
+
+        // Draw connecting grid hairlines
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const p = points[r][c];
+            if (c + 1 < cols) {
+              const right = points[r][c + 1];
+              const maxBoost = Math.max(p.boost, right.boost);
+              const alpha = 0.075 + maxBoost * 0.28;
+              ctx.strokeStyle = maxBoost > 0.15
+                ? `rgba(255, 46, 46, ${alpha.toFixed(3)})`
+                : `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 0.85;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(right.x, right.y);
+              ctx.stroke();
+            }
+            if (r + 1 < rows) {
+              const down = points[r + 1][c];
+              const maxBoost = Math.max(p.boost, down.boost);
+              const alpha = 0.075 + maxBoost * 0.28;
+              ctx.strokeStyle = maxBoost > 0.15
+                ? `rgba(255, 46, 46, ${alpha.toFixed(3)})`
+                : `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 0.85;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(down.x, down.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Draw intersection nodes
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const p = points[r][c];
+            const radius = 1.3 + p.boost * 2.5;
+            ctx.fillStyle = p.boost > 0.18
+              ? `rgba(255, 46, 46, ${(0.38 + p.boost * 0.62).toFixed(3)})`
+              : `rgba(244, 244, 245, ${(0.2 + p.boost * 0.5).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    // =========================================================
+    // GLOBAL EXPORTS & APPLICATION BOOTSTRAP
+    // =========================================================
+    window.setLanguage = setLanguage;
+    window.toggleMobileMenu = toggleMobileMenu;
+    window.closeMobileMenu = closeMobileMenu;
+    window.openCaseStudy = openCaseStudy;
+    window.closeCaseStudy = closeCaseStudy;
+    window.openBriefModal = openBriefModal;
+    window.closeBriefModal = closeBriefModal;
+    window.handleBriefSubmit = handleBriefSubmit;
+    window.copyEmailAddress = copyEmailAddress;
+    window.toggleFaqItem = toggleFaqItem;
+    window.openAllProjectsPage = openAllProjectsPage;
+    window.closeAllProjectsPage = closeAllProjectsPage;
+    window.setArchiveFilter = setArchiveFilter;
+    window.replaySingleStat = replaySingleStat;
+
+    function bootstrapApp() {
+      setLanguage('es');
+      initInteractiveHeroGrid('heroGridCanvas', '#top');
+      initInteractiveHeroGrid('archiveHeroGridCanvas', '#archiveHeroTopSection');
+      initStatsBarInteraction();
+      initFluidCursor();
+      initCtaNodeGrid('finalCtaCard', 'ctaGridCanvas');
+      initCtaNodeGrid('archiveCtaCard', 'archiveCtaGridCanvas');
+
+      window.addEventListener('scroll', updateStackDepthEffect, { passive: true });
+      updateStackDepthEffect();
+
+      // Close modals on backdrop click or Escape key
+      ['caseModal', 'briefModal'].forEach(id => {
+        const modal = document.getElementById(id);
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+              modal.classList.add('hidden');
+              modal.classList.remove('flex');
+            }
+          });
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCaseStudy();
+          closeBriefModal();
+          closeMobileMenu();
+        }
+      });
+
+      // Handle hash routing for #todos-los-proyectos
+      function syncHashRoute() {
+        if (window.location.hash === '#todos-los-proyectos') {
+          openAllProjectsPage();
+        } else {
+          const archivePage = document.getElementById('allProjectsPage');
+          if (archivePage && !archivePage.classList.contains('hidden')) {
+            toggleHomeSections(true);
+          }
+        }
+      }
+
+      window.addEventListener('hashchange', syncHashRoute);
+      if (window.location.hash === '#todos-los-proyectos') {
+        openAllProjectsPage();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
+  </script>
+</body>
+</html>

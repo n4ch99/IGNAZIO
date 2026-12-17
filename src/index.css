@@ -1,8 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bgBase: #111113;
+  --color-surface: #18181B;
+  --color-surfaceHover: #222226;
+  --color-borderHairline: #27272A;
+  --color-textPrimary: #F4F4F5;
+  --color-textSecondary: #A1A1AA;
+  --color-textMuted: #71717A;
+  --color-sage: #4ADE80;
+
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-poppins: "Poppins", sans-serif;
+
+  --tracking-tightest: -0.045em;
+  --tracking-tighter: -0.03em;
+}
+
 /* Base & Scrollbar */
 body {
   background-color: #111113;
   color: #F4F4F5;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -24,19 +45,9 @@ body {
 /* Architectural Hairline Grid Overlay */
 .bg-arch-grid {
   background-size: 64px 64px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-}
-
-/* Interactive Hero Grid Canvas */
-#heroGridCanvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
 }
 
 /* Flowing Silk/Wave Ambient Animation */
@@ -136,7 +147,12 @@ body {
   transform: rotate(45deg);
 }
 
-/* Massive Fluid Typography */
+/* Modal FadeIn */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 /* Moderneo Glass Button (Layered Glass, Orbiting Specular Rim & Interactive Light Shift) */
 @property --glint-angle {
   syntax: '<angle>';
@@ -153,101 +169,103 @@ body {
   }
 }
 
-.moderneo-btn {
-  --glass-intensity: 0.96;
-  --glass-angle: 135deg;
-  --glass-glow: 18px;
-  --glass-opacity: 0.78;
-  --glint-angle: 0deg;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px;
-  border-radius: 9999px;
-  background: linear-gradient(
-    var(--glass-angle),
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(255, 255, 255, 0.06) 45%,
-    rgba(255, 255, 255, 0.14) 100%
-  );
-  box-shadow:
-    0 10px 26px -6px rgba(0, 0, 0, 0.75),
-    inset 0 1px 1px rgba(255, 255, 255, 0.22),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-}
+@layer components {
+  .moderneo-btn {
+    --glass-intensity: 0.96;
+    --glass-angle: 135deg;
+    --glass-glow: 18px;
+    --glass-opacity: 0.78;
+    --glint-angle: 0deg;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      var(--glass-angle),
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.06) 45%,
+      rgba(255, 255, 255, 0.14) 100%
+    );
+    box-shadow:
+      0 10px 26px -6px rgba(0, 0, 0, 0.75),
+      inset 0 1px 1px rgba(255, 255, 255, 0.22),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  }
 
-/* Orbiting Perimeter Specular Glint */
-.moderneo-btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  padding: 2px;
-  background: conic-gradient(
-    from var(--glint-angle),
-    transparent 0deg,
-    transparent 285deg,
-    rgba(255, 255, 255, 0.22) 318deg,
-    rgba(255, 255, 255, var(--glass-intensity)) 344deg,
-    rgba(255, 255, 255, 0.28) 356deg,
-    transparent 360deg
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: moderneoOrbit 4.2s linear infinite;
-  pointer-events: none;
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55));
-  transition: filter 0.3s ease;
-}
+  /* Orbiting Perimeter Specular Glint */
+  .moderneo-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    padding: 2px;
+    background: conic-gradient(
+      from var(--glint-angle),
+      transparent 0deg,
+      transparent 285deg,
+      rgba(255, 255, 255, 0.22) 318deg,
+      rgba(255, 255, 255, var(--glass-intensity)) 344deg,
+      rgba(255, 255, 255, 0.28) 356deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: moderneoOrbit 4.2s linear infinite;
+    pointer-events: none;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55));
+    transition: filter 0.3s ease;
+  }
 
-.moderneo-btn-inner {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  background:
-    radial-gradient(120% 140% at 50% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(0, 0, 0, 0.42) 100%),
-    rgba(24, 24, 27, var(--glass-opacity));
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.22),
-    inset 0 -3px 8px rgba(0, 0, 0, 0.65);
-  color: #F4F4F5;
-  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
+  .moderneo-btn-inner {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background:
+      radial-gradient(120% 140% at 50% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(0, 0, 0, 0.42) 100%),
+      rgba(24, 24, 27, var(--glass-opacity));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.22),
+      inset 0 -3px 8px rgba(0, 0, 0, 0.65);
+    color: #F4F4F5;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
 
-.moderneo-btn:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    0 14px 32px -6px rgba(0, 0, 0, 0.85),
-    0 0 var(--glass-glow) rgba(255, 255, 255, 0.16),
-    inset 0 1px 1px rgba(255, 255, 255, 0.38),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.7);
-}
+  .moderneo-btn:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 14px 32px -6px rgba(0, 0, 0, 0.85),
+      0 0 var(--glass-glow) rgba(255, 255, 255, 0.16),
+      inset 0 1px 1px rgba(255, 255, 255, 0.38),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.7);
+  }
 
-.moderneo-btn:hover::before {
-  animation-duration: 2.2s;
-  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.85));
-}
+  .moderneo-btn:hover::before {
+    animation-duration: 2.2s;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.85));
+  }
 
-.moderneo-btn:hover .moderneo-btn-inner {
-  border-color: rgba(255, 255, 255, 0.28);
-  background:
-    radial-gradient(120% 140% at 35% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 52%, rgba(0, 0, 0, 0.38) 100%),
-    rgba(30, 30, 35, 0.82);
-}
+  .moderneo-btn:hover .moderneo-btn-inner {
+    border-color: rgba(255, 255, 255, 0.28);
+    background:
+      radial-gradient(120% 140% at 35% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 52%, rgba(0, 0, 0, 0.38) 100%),
+      rgba(30, 30, 35, 0.82);
+  }
 
-.moderneo-btn:active {
-  transform: translateY(0) scale(0.985);
+  .moderneo-btn:active {
+    transform: translateY(0) scale(0.985);
+  }
 }
 
 /* Moderneo Kinetic Letter-Swipe Motion */
