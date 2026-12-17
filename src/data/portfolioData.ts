@@ -160,7 +160,7 @@ export const I18N = {
       navProcess: 'Proceso de trabajo',
       navFaq: 'Preguntas frecuentes',
       connectTitle: 'CONECTEMOS',
-      whatsapp: 'WhatsApp Directo ↗',
+      whatsapp: 'WhatsApp Directo',
       locTitle: 'UBICACIÓN',
       locSub: 'Trabajando con clientes de todo el mundo.',
     },
@@ -183,7 +183,7 @@ export const I18N = {
       summaryLabel: 'Resumen del proyecto',
       summaryPlaceholder:
         'Contame qué hace tu marca, qué objetivos tenés y si ya contás con referencias...',
-      submit: 'Enviar consulta ↗',
+      submit: 'Enviar consulta',
       submitting: 'Enviando consulta...',
       error:
         'No se pudo enviar en este momento. Probá de nuevo o escribime directo por WhatsApp.',
@@ -310,7 +310,7 @@ export const I18N = {
       navProcess: 'Work process',
       navFaq: 'FAQ',
       connectTitle: 'CONNECT',
-      whatsapp: 'Direct WhatsApp ↗',
+      whatsapp: 'Direct WhatsApp',
       locTitle: 'LOCATION',
       locSub: 'Working with clients worldwide.',
     },
@@ -334,7 +334,7 @@ export const I18N = {
       summaryLabel: 'Project summary',
       summaryPlaceholder:
         'Tell me about your brand, your goals, and any references you already have...',
-      submit: 'Send inquiry ↗',
+      submit: 'Send inquiry',
       submitting: 'Sending inquiry...',
       error:
         'Could not send right now. Please try again or message me directly on WhatsApp.',

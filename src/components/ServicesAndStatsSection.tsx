@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { I18N, SERVICES_DATA, type Lang } from '../data/portfolioData';
+import { ArrowIcon } from './ArrowIcon';
 
 interface ServicesAndStatsSectionProps {
   lang: Lang;
@@ -107,8 +108,8 @@ export function ServicesAndStatsSection({
                 className="group inline-flex items-center gap-3 bg-transparent hover:bg-[#FF2E2E] border border-white/15 hover:border-[#FF2E2E] rounded-full px-6 py-3.5 font-mono text-xs uppercase tracking-wider text-white hover:text-[#09090B] font-medium transition-all duration-200 cursor-pointer"
               >
                 <span>{tServices.cta}</span>
-                <span className="transition-transform duration-200 group-hover:translate-x-1">
-                  →
+                <span className="transition-transform duration-200 group-hover:translate-x-1 inline-flex items-center">
+                  <ArrowIcon direction="right" className="w-3.5 h-3.5 shrink-0" />
                 </span>
               </button>
             </div>
@@ -137,7 +138,7 @@ export function ServicesAndStatsSection({
                         aria-label={item.title}
                         className="w-10 h-10 rounded-full bg-[#111113] text-white flex items-center justify-center hover:scale-105 transition-transform cursor-pointer"
                       >
-                        ↗
+                        <ArrowIcon direction="up-right" className="w-4 h-4 shrink-0" />
                       </button>
                     </div>
 
@@ -180,7 +181,7 @@ export function ServicesAndStatsSection({
                       aria-label={item.title}
                       className="w-10 h-10 rounded-full bg-bgBase border border-borderHairline text-textPrimary hover:bg-textPrimary hover:text-bgBase flex items-center justify-center transition-colors cursor-pointer"
                     >
-                      ↗
+                      <ArrowIcon direction="up-right" className="w-4 h-4 shrink-0" />
                     </button>
                   </div>
 

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { I18N, STUDIO_EMAIL, type Lang } from '../data/portfolioData';
+import { ArrowIcon } from './ArrowIcon';
 import { IgnazioLogo } from './IgnazioLogo';
 import { CtaNodeGridCanvas } from './InteractiveCanvases';
 import { ModerneoButton } from './ModerneoButton';
@@ -149,9 +150,10 @@ export function FooterColumnsAndSignature({
                 href="https://www.instagram.com/iq.studioweb?lqvp=c2dhYWxkNXM4OHZj&utm_source=qr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-textPrimary transition-colors"
+                className="inline-flex items-center gap-1.5 hover:text-textPrimary transition-colors"
               >
-                Instagram ↗
+                <span>Instagram</span>
+                <ArrowIcon direction="up-right" className="w-3.5 h-3.5 shrink-0" />
               </a>
             </li>
             <li>
@@ -164,9 +166,10 @@ export function FooterColumnsAndSignature({
                 href="https://wa.me/5492622683705"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-textPrimary transition-colors"
+                className="inline-flex items-center gap-1.5 hover:text-textPrimary transition-colors"
               >
-                {t.whatsapp}
+                <span>{t.whatsapp}</span>
+                <ArrowIcon direction="up-right" className="w-3.5 h-3.5 shrink-0" />
               </a>
             </li>
           </ul>

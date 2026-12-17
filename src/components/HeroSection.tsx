@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { I18N, RIBBON_WORDS, type Lang } from '../data/portfolioData';
+import { ArrowIcon } from './ArrowIcon';
 import { IgnazioLogo } from './IgnazioLogo';
 import { HeroGridCanvas } from './InteractiveCanvases';
 import { ModerneoButton } from './ModerneoButton';
@@ -147,8 +148,8 @@ export function HeroSection({ lang, onOpenBrief }: HeroSectionProps) {
               className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-textPrimary hover:bg-white text-bgBase font-semibold text-sm px-7 py-4 rounded-full transition-all duration-200 shadow-lg shadow-black/40"
             >
               <span>{t.ctaSecondary}</span>
-              <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                ↗
+              <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 inline-flex items-center">
+                <ArrowIcon direction="up-right" className="w-4 h-4 shrink-0" />
               </span>
             </a>
 

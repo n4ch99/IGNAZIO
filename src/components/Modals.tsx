@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ALL_PROJECTS_ARCHIVE, I18N, STUDIO_EMAIL, type Lang } from '../data/portfolioData';
+import { ArrowIcon } from './ArrowIcon';
 
 interface CaseStudyModalProps {
   lang: Lang;
@@ -106,7 +107,7 @@ export function CaseStudyModal({
             className="inline-flex items-center gap-2 bg-textPrimary text-bgBase font-semibold text-xs px-5 py-2.5 rounded-full hover:bg-white transition-colors cursor-pointer"
           >
             <span>{t.similarCta}</span>
-            <span>↗</span>
+            <ArrowIcon direction="up-right" className="w-3.5 h-3.5 shrink-0" />
           </button>
         </div>
       </div>
@@ -315,9 +316,10 @@ export function BriefModal({ lang, isOpen, onClose }: BriefModalProps) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-textPrimary hover:bg-white disabled:opacity-60 disabled:cursor-not-allowed text-bgBase font-semibold text-sm py-3.5 rounded-full transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 bg-textPrimary hover:bg-white disabled:opacity-60 disabled:cursor-not-allowed text-bgBase font-semibold text-sm py-3.5 rounded-full transition-colors cursor-pointer"
               >
-                {isSubmitting ? t.submitting : t.submit}
+                <span>{isSubmitting ? t.submitting : t.submit}</span>
+                {!isSubmitting && <ArrowIcon direction="up-right" className="w-4 h-4 shrink-0" />}
               </button>
 
               <a

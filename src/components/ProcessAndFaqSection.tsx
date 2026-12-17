@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FAQ_DATA, I18N, type Lang } from '../data/portfolioData';
+import { ArrowIcon } from './ArrowIcon';
 
 export function FaqAccordionList({
   lang,
@@ -144,7 +145,7 @@ export function ProcessAndFaqSection({ lang }: { lang: Lang }) {
                 className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-textPrimary hover:text-textSecondary border-b border-textPrimary/40 pb-1 transition-colors cursor-pointer"
               >
                 <span>{tFaq.cta}</span>
-                <span>↗</span>
+                <ArrowIcon direction="up-right" className="w-3.5 h-3.5 shrink-0" />
               </a>
             </div>
           </div>

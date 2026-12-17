@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { ArrowIcon } from './ArrowIcon';
 
 interface ModerneoButtonProps {
   label: string;
@@ -53,8 +54,8 @@ export function ModerneoButton({
             })}
           </span>
         </span>
-        <span className="inline-block text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-          ↗
+        <span className="inline-flex items-center text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+          <ArrowIcon direction="up-right" className="w-4 h-4 shrink-0" />
         </span>
       </span>
     </button>

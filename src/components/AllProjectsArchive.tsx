@@ -5,6 +5,7 @@ import {
   type Lang,
   type ProjectFilter,
 } from '../data/portfolioData';
+import { ArrowIcon } from './ArrowIcon';
 import { CtaCard, FooterColumnsAndSignature } from './FooterSection';
 import { KineticMarqueeRibbon } from './HeroSection';
 import { HeroGridCanvas } from './InteractiveCanvases';
@@ -119,8 +120,8 @@ export function AllProjectsArchive({
               onClick={() => onBackHome('#top')}
               className="group inline-flex items-center gap-2.5 bg-surface hover:bg-surfaceHover border border-borderHairline rounded-full px-4 py-2 font-mono text-xs uppercase tracking-wider text-textPrimary transition-colors cursor-pointer"
             >
-              <span className="transition-transform duration-200 group-hover:-translate-x-1">
-                ←
+              <span className="transition-transform duration-200 group-hover:-translate-x-1 inline-flex items-center">
+                <ArrowIcon direction="left" className="w-3.5 h-3.5 shrink-0" />
               </span>
               <span>{tArchive.backHome}</span>
             </button>
@@ -216,7 +217,7 @@ export function AllProjectsArchive({
                       </div>
                       <div className="relative z-10 flex items-center justify-between text-[10px] font-mono text-zinc-200">
                         <span>IGNAZIO® ARCHIVE</span>
-                        <span className="text-white">↗</span>
+                        <ArrowIcon direction="up-right" className="w-3.5 h-3.5 text-white shrink-0" />
                       </div>
                     </div>
 
@@ -234,11 +235,12 @@ export function AllProjectsArchive({
                   </div>
 
                   <div className="pt-4 border-t border-borderHairline flex items-center justify-between">
-                    <span className="font-mono text-xs text-textPrimary group-hover:underline">
-                      {tArchive.viewCase} →
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-textPrimary group-hover:underline">
+                      <span>{tArchive.viewCase}</span>
+                      <ArrowIcon direction="right" className="w-3.5 h-3.5 shrink-0" />
                     </span>
-                    <span className="w-8 h-8 rounded-full bg-bgBase border border-borderHairline group-hover:bg-textPrimary group-hover:text-bgBase flex items-center justify-center text-xs transition-colors">
-                      ↗
+                    <span className="w-8 h-8 rounded-full bg-bgBase border border-borderHairline group-hover:bg-textPrimary group-hover:text-bgBase flex items-center justify-center transition-colors">
+                      <ArrowIcon direction="up-right" className="w-3.5 h-3.5 shrink-0" />
                     </span>
                   </div>
                 </article>
@@ -278,7 +280,7 @@ export function AllProjectsArchive({
                 className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#111113] hover:text-white border-b border-[#111113]/40 hover:border-white pb-1 transition-colors cursor-pointer"
               >
                 <span>{tFaq.cta}</span>
-                <span>↗</span>
+                <ArrowIcon direction="up-right" className="w-3.5 h-3.5 shrink-0" />
               </a>
             </div>
           </div>

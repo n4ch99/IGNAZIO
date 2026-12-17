@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { I18N, type Lang } from '../data/portfolioData';
+import { ArrowIcon } from './ArrowIcon';
 
 interface ProjectsSectionProps {
   lang: Lang;
@@ -136,7 +137,7 @@ export function ProjectsSection({
               className="w-fit inline-flex items-center gap-2 bg-[#111113] hover:bg-zinc-800 border border-black/20 rounded-full px-4 py-2 font-mono text-xs text-[#F4F4F5] transition-colors cursor-pointer"
             >
               <span>{t.viewAll}</span>
-              <span>→</span>
+              <ArrowIcon direction="right" className="w-3.5 h-3.5 shrink-0" />
             </a>
           </div>
         </div>
@@ -182,7 +183,7 @@ export function ProjectsSection({
                     className="group inline-flex items-center gap-3 text-sm font-semibold text-textPrimary cursor-pointer shrink-0"
                   >
                     <span className="w-10 h-10 rounded-full bg-textPrimary text-bgBase flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-hover:rotate-12">
-                      ↗
+                      <ArrowIcon direction="up-right" className="w-4 h-4 shrink-0" />
                     </span>
                     <span className="group-hover:underline">{t.viewCase}</span>
                   </button>
@@ -234,7 +235,7 @@ export function ProjectsSection({
                     className="group inline-flex items-center gap-3 text-sm font-semibold text-textPrimary cursor-pointer shrink-0"
                   >
                     <span className="w-10 h-10 rounded-full bg-textPrimary text-bgBase flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-hover:rotate-12">
-                      ↗
+                      <ArrowIcon direction="up-right" className="w-4 h-4 shrink-0" />
                     </span>
                     <span className="group-hover:underline">{t.viewCase}</span>
                   </button>
@@ -286,7 +287,7 @@ export function ProjectsSection({
                     className="group inline-flex items-center gap-3 text-sm font-semibold text-textPrimary cursor-pointer shrink-0"
                   >
                     <span className="w-10 h-10 rounded-full bg-textPrimary text-bgBase flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-hover:rotate-12">
-                      ↗
+                      <ArrowIcon direction="up-right" className="w-4 h-4 shrink-0" />
                     </span>
                     <span className="group-hover:underline">{t.viewCase}</span>
                   </button>
