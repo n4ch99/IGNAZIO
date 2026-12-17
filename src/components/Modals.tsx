@@ -30,71 +30,73 @@ export function CaseStudyModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm"
     >
-      <div className="relative w-full max-w-2xl bg-surface border border-borderHairline rounded-[24px] p-6 sm:p-8 shadow-2xl space-y-6 animate-[fadeIn_0.2s_ease-out]">
-        <div className="flex items-center justify-between border-b border-borderHairline pb-4">
-          <span className="font-mono text-xs text-textMuted uppercase tracking-wider">
+      <div className="relative w-full max-w-2xl max-h-[88dvh] flex flex-col bg-surface border border-borderHairline rounded-[20px] sm:rounded-[24px] p-4 sm:p-8 shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+        <div className="flex items-center justify-between border-b border-borderHairline pb-3 sm:pb-4 shrink-0">
+          <span className="font-mono text-[11px] sm:text-xs text-textMuted uppercase tracking-wider">
             {project.number} / {t.caseStudy} — {project.year}
           </span>
           <button
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="w-9 h-9 rounded-full bg-bgBase border border-borderHairline text-textSecondary hover:text-textPrimary flex items-center justify-center cursor-pointer"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-bgBase border border-borderHairline text-textSecondary hover:text-textPrimary flex items-center justify-center cursor-pointer"
           >
             ✕
           </button>
         </div>
 
-        {project.image && (
-          <div className="aspect-[16/9] rounded-xl overflow-hidden border border-borderHairline bg-bgBase">
-            <img
-              src={project.image}
-              alt={title}
-              referrerPolicy="no-referrer"
-              onError={(e) => {
-                e.currentTarget.parentElement?.classList.add('hidden');
-              }}
-              className="w-full h-full object-cover object-top"
-            />
-          </div>
-        )}
+        <div className="overflow-y-auto flex-1 min-h-0 py-4 sm:py-5 space-y-4 sm:space-y-5 pr-0.5">
+          {project.image && (
+            <div className="aspect-[16/9] rounded-xl overflow-hidden border border-borderHairline bg-bgBase">
+              <img
+                src={project.image}
+                alt={title}
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  e.currentTarget.parentElement?.classList.add('hidden');
+                }}
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+          )}
 
-        <div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-textPrimary tracking-tight">
-            {title}
-          </h3>
-          <p className="text-sm text-textSecondary mt-2 leading-relaxed">{desc}</p>
+          <div>
+            <h3 className="text-xl sm:text-3xl font-extrabold text-textPrimary tracking-tight">
+              {title}
+            </h3>
+            <p className="text-xs sm:text-sm text-textSecondary mt-1.5 sm:mt-2 leading-relaxed">{desc}</p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <div className="bg-bgBase border border-borderHairline rounded-xl p-3.5 sm:p-4">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-textMuted mb-1.5">
+                {t.challengeLabel}
+              </p>
+              <p className="text-xs sm:text-sm text-textSecondary leading-relaxed">{challenge}</p>
+            </div>
+            <div className="bg-bgBase border border-borderHairline rounded-xl p-3.5 sm:p-4">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-textMuted mb-1.5">
+                {t.solutionLabel}
+              </p>
+              <p className="text-xs sm:text-sm text-textSecondary leading-relaxed">{solution}</p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 sm:gap-2">
+            {deliverables.map((item) => (
+              <span
+                key={item}
+                className="px-2.5 sm:px-3 py-1 rounded-full bg-bgBase border border-borderHairline font-mono text-[10px] sm:text-[11px] text-textSecondary"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-bgBase border border-borderHairline rounded-xl p-4">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-textMuted mb-1.5">
-              {t.challengeLabel}
-            </p>
-            <p className="text-xs sm:text-sm text-textSecondary leading-relaxed">{challenge}</p>
-          </div>
-          <div className="bg-bgBase border border-borderHairline rounded-xl p-4">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-textMuted mb-1.5">
-              {t.solutionLabel}
-            </p>
-            <p className="text-xs sm:text-sm text-textSecondary leading-relaxed">{solution}</p>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {deliverables.map((item) => (
-            <span
-              key={item}
-              className="px-3 py-1 rounded-full bg-bgBase border border-borderHairline font-mono text-[11px] text-textSecondary"
-            >
-              {item}
-            </span>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center justify-end gap-4 pt-4 border-t border-borderHairline">
+        <div className="flex flex-wrap items-center justify-end gap-3 pt-3 sm:pt-4 border-t border-borderHairline shrink-0">
           <button
             type="button"
             onClick={() => {
@@ -203,10 +205,10 @@ export function BriefModal({ lang, isOpen, onClose }: BriefModalProps) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm"
     >
-      <div className="relative w-full max-w-lg bg-surface border border-borderHairline rounded-[24px] p-6 sm:p-8 shadow-2xl animate-[fadeIn_0.2s_ease-out]">
-        <div className="flex items-center justify-between border-b border-borderHairline pb-4 mb-6">
+      <div className="relative w-full max-w-lg max-h-[88dvh] flex flex-col bg-surface border border-borderHairline rounded-[20px] sm:rounded-[24px] p-4 sm:p-8 shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+        <div className="flex items-center justify-between border-b border-borderHairline pb-3 sm:pb-4 shrink-0">
           <div className="flex items-center gap-2 font-mono text-xs text-textSecondary">
             <span className="w-2 h-2 rounded-full bg-sage" />
             <span>{t.badge}</span>
@@ -215,12 +217,13 @@ export function BriefModal({ lang, isOpen, onClose }: BriefModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="w-9 h-9 rounded-full bg-bgBase border border-borderHairline text-textSecondary hover:text-textPrimary flex items-center justify-center cursor-pointer"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-bgBase border border-borderHairline text-textSecondary hover:text-textPrimary flex items-center justify-center cursor-pointer"
           >
             ✕
           </button>
         </div>
 
+        <div className="overflow-y-auto flex-1 min-h-0 pt-4 sm:pt-6 pr-0.5">
         {!submitted ? (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
@@ -346,6 +349,7 @@ export function BriefModal({ lang, isOpen, onClose }: BriefModalProps) {
             </button>
           </div>
         )}
+        </div>
       </div>
     </div>
   );
